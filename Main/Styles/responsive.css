@@ -103,5 +103,6 @@
 }
 
 @media (max-width: 480px) {
-    /* تغییرات استایل برای موبایل */
+    summary { padding: 15px 18px; }
+    .faq-content { padding: 0 18px 18px 18px; }
 }

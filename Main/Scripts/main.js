@@ -4,6 +4,7 @@ const currentTheme = localStorage.getItem('theme');
 const menuToggle = document.querySelector('.menu-toggle');
 const hamburgerMenu = document.querySelector(".hamburger-menu");
 const headerImg = document.querySelector(".header-content_image-img");
+const items = document.querySelectorAll('.faq-item');
 
 
 function updateThemeImage(theme) {
@@ -48,3 +49,17 @@ function switchTheme(e) {
 
 // ۴. گوش دادن به تغییرات دکمه
 toggleSwitch.addEventListener('change', switchTheme, false);
+
+
+/* بخش FAQ */
+items.forEach((item) => {
+    item.addEventListener('toggle', () => {
+        if (item.open) {
+            items.forEach((otherItem) => {
+                if (otherItem !== item) {
+                    otherItem.open = false;
+                }
+            });
+        }
+    });
+});
