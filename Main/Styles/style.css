@@ -15,6 +15,7 @@
     --footer-bg-secondary:#e8ecf2;
     --footer-text-secondary:#4a5568;
     --footer-border:#e0e4ec;
+    --footer-svg:#4a5568;
 }
 
 [data-theme="dark"] {
@@ -32,6 +33,7 @@
     --footer-bg-secondary:#131d35;
     --footer-text-secondary:#99a3b3;
     --footer-border:#3B3735;
+    --footer-svg:#FFFFFF;
 }
 
 
@@ -536,7 +538,6 @@ summary::-webkit-details-marker {
 
 .faq-question {
     font-size: clamp(0.95rem, 2vw, 1.8rem);
-    font-weight: 600;
     color: var(--text-primary);
     transition: color 0.3s;
 }
@@ -626,11 +627,13 @@ summary::-webkit-details-marker {
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+    background-color:var(--bg-primary) ;
+    padding: 0.7rem 0.7rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--footer-border);
   }
 
   .footer-newsletter__input {
-    border: 1px solid #cbd5e0;
-    background: #ffffff;
     border-radius: 8px;
     padding: 10px 16px;
     font-family: 'Vazirmatn', sans-serif;
@@ -843,7 +846,7 @@ summary::-webkit-details-marker {
 
   .footer-bottom__apps-label {
     font-size: 1.3rem;
-    color: #718096;
+    color: var(--footer-svg);
     font-weight: 500;
   }
 
@@ -887,7 +890,7 @@ summary::-webkit-details-marker {
 
   .footer-social__label {
     font-size: 1.3rem;
-    color: #718096;
+    color: var(--footer-svg);
     font-weight: 500;
   }
 
@@ -901,12 +904,12 @@ summary::-webkit-details-marker {
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 50%;
-    background: #fff;
+    background: var(--bg-primary);
     border: 1px solid var(--footer-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #4a5568;
+    color: var(--footer-svg);
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
