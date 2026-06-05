@@ -1,27 +1,47 @@
-
-
+@media (min-width: 900px) {
+    .hamburger-menu--active {
+        opacity: 0;
+        display: none;
+    }
+}
 @media (max-width: 1200px) {
-    
+    .nav-items{
+        width: 45rem;
+    }
 }
 
 @media (max-width: 1024px) {
-   
+    body{
+        font-size: 1.4rem;
+    }
+    .nav-items{
+        width: 40rem;
+    }
 }
 
 @media (min-width: 900px) {
-    
+    .hamburger-menu--active {
+        opacity: 0;
+        display: none;
+    }
 }
 
 @media (max-width: 900px) {
-    
+    .menu-toggle{
+        display: flex;
+    }
+    .nav-items{
+        display: none;
+    }
+    .Login-btn{
+        display: none;
+    }
 }
 
 
 
 @media (max-width: 768px) {
-    
 }
 
 @media (max-width: 480px) {
-   
 }
