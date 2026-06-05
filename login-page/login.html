@@ -1,30 +1,136 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ورود به سامانه</title>
-    <link rel="icon" type="image/png" href="/login-page/icons/logo.png" >
-    <link rel="stylesheet" href="/login-page/Styls/reset.css">
-    <link rel="stylesheet" href="/login-page/Styls/fonts.css">
-    <link rel="stylesheet" href="/login-page/Styls/style.css">
-    <link rel="stylesheet" href="/login-page/Styls/responsive.css">
-
+    <link rel="icon" type="image/png" href="./icons/logo.png">
+    <link rel="stylesheet" href="./Styls/reset.css">
+    <link rel="stylesheet" href="./Styls/fonts.css">
+    <link rel="stylesheet" href="./Styls/style.css">
+    <script src="./scripts/theme.js" defer></script>
 </head>
+
 <body>
+
     <div class="container">
-        <div class="login-wrapper">
 
 
-            <!-- left -->
-            <div class="login-banner">
-                <button class="theme-btn"></button>
+        <!-- main grid -->
+
+        <!-- ستون راست: فرم -->
+        <div class="login-right">
+            <div class="login-card">
+
+                <div class="login-card__header">
+                    <h1 class="login-card__title">خوش آمدید</h1>
+                    <p class="login-card__subtitle">
+                        برای ادامه وارد حساب کاربری خود شوید
+                    </p>
+                </div>
+                <div class="role-tabs">
+                    <button type="button" class="role-tab role-tab--active">
+                        <img src="./icons/student.svg" alt=""> دانشجو
+                    </button>
+                    <button type="button" class="role-tab">
+                        <img src="./icons/admin.svg" alt=""> مدیریت (ادمین)
+                    </button>
+                </div>
+
+
+                <form class="login-form" novalidate>
+
+                    <div class="form-group">
+                        <label class="form-label" for="studentId">
+                            شماره دانشجویی :
+                        </label>
+                        <div class="input-wrap">
+                            <input type="text" id="studentId" name="studentId" inputmode="numeric" pattern="[0-9]*"
+                                autocomplete="username" class="form-input student-id"
+                                placeholder="شماره دانشجویی خود را وارد کنید ">
+                            <span class="input-icon input-icon--user" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            رمز عبور :
+                        </label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password" autocomplete="current-password"
+                                class="form-input" placeholder="رمز عبور خود را وارد کنید">
+                            <span class="input-icon input-icon--lock" aria-hidden="true"></span>
+                            <button type="button" class="input-eye" aria-label="نمایش رمز عبور"></button>
+                        </div>
+                    </div>
+
+                    <div class="login-form__options">
+                        <label class="remember-me">
+                            <input type="checkbox" class="remember-me__check">
+                            <span>مرا به خاطر بسپار</span>
+                        </label>
+                        <a href="#" class="forgot-pass">
+                            رمز عبور خود را فراموش کرده‌اید؟
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        ورود
+                        <span class="btn-login--icon" aria-hidden="true"></span>
+                    </button>
+
+                </form>
+
+                <p class="register-prompt">
+                    حساب کاربری ندارید؟
+                    <a href="#" class="register-prompt__link">ثبت‌نام کنید</a>
+                </p>
+
+
+            </div>
+        </div>
+        <!-- /login-right -->
+
+
+        <!-- ستون چپ: بنر -->
+        <div class="login-banner">
+            <!-- top bar -->
+            <div class="top-bar">
                 <div class="brand">
-                    <span class="brand__name">LibSeat</span>
-                    <img src="/login-page/icons/logo.svg" type="image/svg"  alt="LibSeat" class="brand__logo" >
+                    <a href="#" class="brand__name">LibSeat</a>
+                    <a href="#" class="brand__logo">
+                        <img src="./icons/logo.svg" alt="LibSeat" class="brand__logo">
+                    </a>
+                </div>
+                <button type="button" class="theme-btn" aria-label="تغییر تم">
+                    <img class="icon-sun" src="./icons/btn-sun.svg" alt="">
+                    <img class="icon-moon" src="./icons/Component-moon.svg" alt="">
+                </button>
+            </div>
+
+
+            <div class="login-banner__img">
+                <img src="./Images/login-banner.jpg" alt="سامانه رزرو صندلی کتابخانه">
+            </div>
+
+            <div class="login-banner-info">
+                <span class="login-banner__info-icon">
+                    <img src="./icons/login-banner__info-icon.svg" alt="">
+                </span>
+                <div>
+                    <p class="login-hero__info-title">سیستم رزرو صندلی</p>
+                    <p class="login-hero__info-sub">
+                        کتابخانه دانشگاه شهید باهنر کرمان
+                    </p>
                 </div>
             </div>
         </div>
+        <!-- /login-banner -->
+
     </div>
+
 </body>
+
 </html>
+

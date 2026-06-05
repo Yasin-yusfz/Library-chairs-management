@@ -1,0 +1,649 @@
+@import "reset.css";
+
+:root {
+    --primary: #2563EB;
+    --primary-hover: #123fb8;
+    --primary-glow: rgba(37, 99, 235, 1);
+    --primary-tint: rgba(37, 99, 255, .08);
+
+    --bg: #EEF2FA;
+    --card-bg: #ffffff;
+    --input-bg: #F8F8F8;
+
+
+    --text: #3B3735;
+    --muted: #F9F9F9;
+
+    --border: #d6d7da;
+    --border-focus: #2563ff;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .06);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, .09);
+    --shadow-lg: 0 0 15px 0 rgba(0, 0, 0, 0.25);
+    --shadow-btn: 0 8px 0 rgba(37, 99, 235, 1);
+
+    --blur: blur(18px);
+    --radius-sm: 12px;
+    --radius-md: 8px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-xx: 999px;
+
+    --transition: .28s ease;
+
+    /* icon visibility (light = sun on) */
+    --sun-opacity: 1;
+    --sun-rotate: rotate(0deg) scale(1);
+    --moon-opacity: 0;
+    --moon-rotate: rotate(180deg) scale(.4);
+}
+
+/* ============================================================
+   DESIGN TOKENS — Dark
+   ============================================================ */
+[data-theme="dark"] {
+    --primary: #2563EB;
+    --primary-hover: #3b6ef0;
+    --primary-glow: rgba(79, 131, 255, .22);
+    --primary-tint: rgba(79, 131, 255, .10);
+
+    --bg: #020D21;
+    --card-bg: rgba(7, 18, 37, 1);
+    --input-bg: rgba(17, 24, 39, 1);
+    --banner-bg: rgba(2, 13, 33, 1);
+
+    --text: #F8FAFC;
+    --muted: #8b95a8;
+
+    --border: rgba(255, 255, 255, .09);
+    --border-focus: #4f83ff;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
+    --shadow-md: 0 0 8px 0 rgba(0, 0, 0, .50);
+    --shadow-lg: 0 20px 56px rgba(0, 0, 0, .65);
+    --shadow-btn: 0 8px 24px rgba(79, 131, 255, .38);
+
+    --sun-opacity: 0;
+    --sun-rotate: rotate(-180deg) scale(.4);
+    --moon-opacity: 1;
+    --moon-rotate: rotate(0deg) scale(1);
+}
+
+
+body {
+    font-family: "VazirMatn", "Vazir", Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container {
+    width: min(139.2rem, 95%);
+    margin: 6.4rem auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    gap: 4.2rem;
+}
+
+
+
+
+
+/* ============================================================
+   RIGHT SIDE — form
+   ============================================================ */
+.login-right {
+    width: 63rem;
+    height: 89.8rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 5.6rem 5rem;
+    transition: border-color var(--transition);
+    gap: 1rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-lg);
+}
+
+/* ============================================================
+   LOGIN CARD
+   ============================================================ */
+.login-card {
+    display: flex;
+    flex-direction: column;
+    width: 53.2rem;
+    min-height: 78.6rem;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+}
+
+/* header */
+.login-card__header {
+
+    display: inline-flex;
+    flex-direction: column;
+    width: 37.4rem;
+    min-height: 9rem;
+    height: auto;
+    align-items: center;
+    letter-spacing: 0%;
+    margin-bottom: 5.6rem;
+}
+
+.login-card__title {
+    font-size: 3.6rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 5.4rem;
+    transition: color var(--transition);
+    align-items: center;
+}
+
+.login-card__subtitle {
+    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 3.6rem;
+    color: var(--text);
+    transition: color var(--transition);
+}
+
+/* ============================================================
+   ROLE TABS
+   ============================================================ */
+.role-tabs {
+    width: 53.2rem;
+    height: fit-content;
+    display: flex;
+    gap: 3.2rem;
+    padding: 0.2rem 0.4rem;
+    background-color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.role-tab {
+    width: 26.6rem;
+    font-size: 2.4rem;
+    line-height: 3.6rem;
+    font-weight: 500;
+    height: 7rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    background-color: var(--muted);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    transition:
+        background var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+}
+
+.role-tab img {
+    width: 3.6rem;
+    height: 3.6rem;
+    transition: opacity var(--transition), filter var(--transition);
+}
+
+.role-tab:hover:not(.role-tab--active) {
+    background: var(--card-bg);
+    color: var(--primary);
+
+}
+
+.role-tab:hover:not(.role-tab--active) img {
+    filter: brightness(0) saturate(100%) invert(35%) sepia(98%) saturate(2148%) hue-rotate(200deg);
+}
+
+.role-tab--active {
+    background-color: var(--card-bg);
+    color: var(--primary);
+    box-shadow: 0px 0px 8px 0px var(--primary-glow);
+    border: 1px solid var(--primary);
+}
+
+.role-tab--active img {
+    width: 3.6rem;
+    height: 3.6rem;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5.8rem;
+}
+
+.form-group {
+    width: 53.2rem;
+    min-height: 11.2rem;
+    height: auto;
+}
+
+.form-label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 3.6rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    transition: color var(--transition);
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    min-height: 6.8rem;
+    height: auto;
+    padding: 1.6rem 0.8rem;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    outline: none;
+    padding-right: 4.6rem;
+    align-items: center;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+
+}
+
+.form-input::placeholder {
+    font-size: 2.4rem;
+    font-weight: 100;
+    line-height: 3.6rem;
+    letter-spacing: 0%;
+    align-items: center;
+}
+
+.form-input:focus {
+    border-color: var(--border-focus);
+    background: var(--card-bg);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+
+/* حذف spinner عددی */
+.student-id::-webkit-outer-spin-button,
+.student-id::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+
+.input-icon {
+    position: absolute;
+    right: 1.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    pointer-events: none;
+    opacity: 0.68;
+    transition: opacity var(--transition);
+    flex-shrink: 0;
+}
+
+.form-input:focus+.input-icon {
+    opacity: .7;
+}
+
+.input-icon--user {
+    background-image: url('../icons/Student\ number.svg');
+}
+
+.input-icon--lock {
+    background-image: url('../icons/pass.svg');
+}
+
+.input-eye {
+    position: absolute;
+    left: 1.4rem;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    background: url('../icons/eye.svg') no-repeat center / 20px;
+    opacity: 0.58;
+    transition:
+        opacity var(--transition),
+        transform var(--transition);
+    flex-shrink: 0;
+}
+
+.input-eye:hover {
+    opacity: .8;
+    transform: scale(1.12);
+}
+
+.input-eye.is-visible {
+    background-image: url('../icons/eye-slash.svg');
+    opacity: .7;
+}
+
+/* ============================================================
+   FORM OPTIONS
+   ============================================================ */
+.login-form__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 2.6rem;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--transition);
+}
+
+.remember-me:hover {
+    color: var(--primary-hover);
+}
+
+.remember-me__check {
+    width: 2.6rem;
+    height: 2.6rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.forgot-pass {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 2.6rem;
+    color: var(--primary);
+    transition: color var(--transition);
+}
+
+.forgot-pass:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* ============================================================
+   SUBMIT BUTTON
+   ============================================================ */
+.btn-login {
+    flex-direction: row-reverse;
+    width: 100%;
+    height: 7.4rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 0%;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    line-height: 3.6rem;
+    transition:
+        background var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.btn-login--icon {
+    background-image: url(../icons/login.svg);
+    width: 3.4rem;
+    height: 3.4rem;
+}
+
+.btn-login:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--shadow-btn);
+    transform: translateY(-2px);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+    box-shadow: none;
+}
+
+/* ============================================================
+   REGISTER PROMPT
+   ============================================================ */
+.register-prompt {
+    display: flex;
+    margin-top: 5.6rem;
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 3.6rem;
+    letter-spacing: 0%;
+    color: var(--text);
+    transition: color var(--transition);
+    gap: 1.6rem;
+}
+
+.register-prompt__link {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 2.4rem;
+    line-height: 3.6rem;
+    letter-spacing: 0%;
+    transition: color var(--transition);
+}
+
+.register-prompt__link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.top-bar {
+    position: relative;
+    width: auto;
+    min-height: 5rem;
+    height: auto;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 1.6rem;
+    justify-content: end;
+    margin-bottom: 32px;
+}
+/* brand */
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22.7rem;
+    min-height: 5rem;
+    gap: 1.2rem;
+}
+
+.brand__logo {
+    display: inline-flex;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+}
+
+.brand__name {
+    font-size: 3.2rem;
+    align-items: center;
+    line-height: 2.5;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0%;
+    transition: color var(--transition);
+}
+
+/* theme button */
+.theme-btn {
+    position: relative;
+    width: 6.4rem;
+    height: 3.6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xx);
+    background-color: var(--input-bg);
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding-right: 0.2rem;
+    overflow: hidden;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.theme-btn:hover {
+    background: var(--primary-tint);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-btn img {
+    width: 2.8rem;
+    height: 2.8rem;
+    position: absolute;
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.icon-sun {
+    opacity: var(--sun-opacity);
+    transform: var(--sun-rotate);
+}
+
+.icon-moon {
+    opacity: var(--moon-opacity);
+    transform: var(--moon-rotate);
+}
+
+
+/* ============================================================
+   LEFT — BANNER
+   ============================================================ */
+.login-banner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    overflow: visible;
+    width: 71.8rem;
+    height: 74.3rem;
+    gap: 3.7rem;
+}
+
+.login-banner__img {
+    flex: 1;
+    display: block;
+    width: 71.8rem;
+    height: 65.6rem;
+}
+
+.login-banner__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .55s ease;
+}
+
+.login-banner:hover .login-banner__img img {
+    transform: scale(1.04);
+}
+
+
+/* info box روی بنر */
+.login-banner-info {
+    bottom: 28px;
+    right: 28px;
+    left: 28px;
+    z-index: 2;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+
+    transition: background var(--transition), border-color var(--transition);
+}
+
+[data-theme="dark"] .login-banner-info {
+    background: rgba(6, 13, 31, .84);
+    border-color: rgba(255, 255, 255, .10);
+}
+
+.login-banner__info-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+}
+
+.login-banner__info-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.login-hero__info-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    transition: color var(--transition);
+}
+
+.login-hero__info-sub {
+    font-weight: 500;
+    font-size: 1.4rem;
+    color: var(--text);
+    line-height: 1.5;
+    transition: color var(--transition);
+}
