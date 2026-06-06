@@ -77,7 +77,6 @@ body {
     min-height: 100vh;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    transition: background-color var(--transition), color var(--transition);
 }
 
 /* ============================================================
@@ -512,48 +511,95 @@ body {
 }
 
 /* theme button */
-.theme-btn {
-    position: relative;
-    width: 6.4rem;
-    height: 3.6rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xx);
-    background-color: var(--input-bg);
+.theme-switch-wrapper {
     display: flex;
-    justify-content: start;
     align-items: center;
-    padding-right: 0.2rem;
-    overflow: hidden;
-    transition:
-        background var(--transition),
-        border-color var(--transition),
-        transform var(--transition),
-        box-shadow var(--transition);
 }
 
-.theme-btn:hover {
-    background: var(--primary-tint);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
+.theme-switch {
+    display: inline-block;
+    height: 3rem;
+    width: 6rem;
+    position: relative;
 }
 
-.theme-btn img {
-    width: 2.8rem;
-    height: 2.8rem;
+
+.theme-switch input {
+    display: none;
+}
+
+
+.slider {
+    background-color: #e2e8f0;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
     position: absolute;
-    transition: opacity .35s ease, transform .35s ease;
+    right: 0;
+    top: 0;
+    transition: background-color 0.4s ease;
+    border-radius: 3.4rem;
+    /* 34px */
 }
 
-.icon-sun {
-    opacity: var(--sun-opacity);
-    transform: var(--sun-rotate);
+
+.ball {
+    background-color: white;
+    border-radius: 50%;
+    height: 2.4rem;
+    /* 24px */
+    width: 2.4rem;
+    /* 24px */
+    position: absolute;
+    left: 0.3rem;
+    /* 3px */
+    bottom: 0.3rem;
+    /* 3px */
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
 }
 
-.icon-moon {
-    opacity: var(--moon-opacity);
-    transform: var(--moon-rotate);
+
+.sun-icon {
+    width: 1.6rem;
+    /* 16px */
+    height: 1.6rem;
+    color: #f59e0b;
+    display: block;
 }
+
+.moon-icon {
+    width: 1.6rem;
+    /* 16px */
+    height: 1.6rem;
+    color: #f8fafc;
+    display: none;
+}
+
+
+
+
+input:checked+.slider {
+    background-color: #334155;
+}
+
+
+input:checked+.slider .ball {
+    transform: translateX(3rem);
+    background-color: #1e293b;
+}
+
+
+input:checked+.slider .ball .sun-icon {
+    display: none;
+}
+
+input:checked+.slider .ball .moon-icon {
+    display: block;
+}  
 
 
 /* ============================================================
