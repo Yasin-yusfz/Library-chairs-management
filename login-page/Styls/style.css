@@ -1,4 +1,6 @@
 @import "reset.css";
+@import "responsive.css";
+
 
 :root {
     --primary: #2563EB;
@@ -483,7 +485,8 @@ body {
     flex-direction: row-reverse;
     align-items: center;
     gap: 1.6rem;
-    justify-content: end;
+    justify-content: end; 
+    order: -1;
 }
 
 /* brand */
@@ -610,7 +613,7 @@ input:checked+.slider .ball .moon-icon {
    ============================================================ */
 .login-banner {
     position: relative;
-    display: flex;
+    display: inline-block;
     flex-direction: column;
     background-color: var(--bg);
     overflow: visible;
@@ -621,7 +624,7 @@ input:checked+.slider .ball .moon-icon {
 
 .login-banner__img {
     flex: 1;
-    display: block;
+    display: inline;
     width: 71.8rem;
     height: 65.6rem;
 }
@@ -629,8 +632,7 @@ input:checked+.slider .ball .moon-icon {
 .login-banner__img img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    object-fit: contain;
     transition: transform .55s ease;
 }
 
@@ -644,7 +646,7 @@ input:checked+.slider .ball .moon-icon {
     bottom: 28px;
     right: 28px;
     left: 28px;
-    z-index: 2;
+    z-index: 3;
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
