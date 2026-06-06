@@ -10,7 +10,7 @@ const items = document.querySelectorAll('.faq-item');
 function updateThemeImage(theme) {
     if (!headerImg) return;
 
-    headerImg.src = (theme === 'dark') ? "./pictures/header-dark.jpg" : "./pictures/header-light.png";
+    headerImg.src = (theme === 'dark') ? "./main-page__pictures/header-dark.jpg" : "./main-page__pictures/header-light.png";
 }
 
 menuToggle.addEventListener('click', () => {
