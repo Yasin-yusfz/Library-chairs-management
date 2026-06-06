@@ -1,0 +1,52 @@
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* tablet */
+@media (max-width: 1024px){
+
+.container{
+    grid-template-columns:1fr;
+}
+
+.login-banner{
+    display:none;
+}
+
+.login-right{
+    width:100%;
+    max-width:55rem;
+    margin:auto;
+}
+
+}
+
+/* mobile */
+@media (max-width: 600px) {
+.login-banner { display: none; } /* بنر مخفی */
+
+/* top-bar را جدا نمایش بده */
+.top-bar {
+position: fixed;
+top: 0; left: 0; right: 0;
+padding: 1rem 2rem;
+background: var(--card-bg);
+z-index: 100;
+}
+
+.login-right {
+padding: 3rem 2rem;
+border: none;
+box-shadow: none;
+}
+
+.role-tabs,
+.form-group,
+.role-tab { width: 100%; }
+
+.form-input::placeholder,
+.form-label,
+.role-tab { font-size: 1.6rem; }
+
+.register-prompt { font-size: 1.6rem; gap: 1rem; }
+}
