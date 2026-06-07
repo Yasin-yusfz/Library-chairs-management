@@ -16,9 +16,8 @@
 
     .top-bar {
         justify-content: space-between;
-        width: 100%;
         flex-direction: row-reverse;
-         width: 100%;
+         width: 425.6px;
         max-width: 780px;
     }
 

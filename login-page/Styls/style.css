@@ -233,15 +233,20 @@ body {
    FORM
    ============================================================ */
 .login-form {
-    display: flex;
     flex-direction: column;
     gap: 2rem;
 }
 
-.login-form__student {}
+.login-form__student {
+    display: none;
+}
 
 .login-form__admin {
     display: none;
+}
+
+.login-form__active{
+    display: flex;
 }
 
 
@@ -413,7 +418,6 @@ body {
 
 .forgot-pass:hover {
     color: var(--primary-hover);
-    text-decoration: underline;
 }
 
 /* ============================================================
@@ -486,7 +490,6 @@ body {
 
 .register-prompt__link:hover {
     color: var(--primary-hover);
-    text-decoration: underline;
 }
 
 

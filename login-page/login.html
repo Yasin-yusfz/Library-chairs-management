@@ -28,10 +28,10 @@
                     </p>
                 </div>
                 <div class="role-tabs">
-                    <button type="button" class="role-tab role-tab__active" data-role="student">
+                    <button type="button" class="role-tab role-tab__active" data-role="student" id="student-roleTab">
                         <img src="./icons/student.svg" alt=""> دانشجو
                     </button>
-                    <button type="button" class="role-tab" data-role="admin">
+                    <button type="button" class="role-tab " data-role="admin" id="admin-roleTab">
                         <img src="./icons/admin.svg" alt=""> مدیریت (ادمین)
                     </button>
 
@@ -58,9 +58,9 @@
                         </label>
                         <div class="input-wrap">
                             <input type="password" id="password" name="password" autocomplete="current-password"
-                                class="form-input" placeholder="رمز عبور خود را وارد کنید">
+                                class="form-input password-student" placeholder="رمز عبور خود را وارد کنید">
                             <span class="input-icon input-icon--lock" aria-hidden="true"></span>
-                            <button type="button" class="input-eye" aria-label="نمایش رمز عبور"></button>
+                            <button type="button" class="input-eye input-eye-student" aria-label="نمایش رمز عبور"></button>
                         </div>
                     </div>
 
@@ -81,7 +81,7 @@
 
                 </form>
 
-                <form action="#" class="login-form login-form__admin">
+                <form action="#" class="login-form login-form__admin ">
 
                     <div class="form-group">
                         <label class="form-label" for="adminId">
@@ -101,9 +101,9 @@
                         </label>
                         <div class="input-wrap">
                             <input type="password" id="password" name="password" autocomplete="current-password"
-                                class="form-input" placeholder="رمز عبور خود را وارد کنید">
+                                class="form-input password-admin" placeholder="رمز عبور خود را وارد کنید">
                             <span class="input-icon input-icon--lock" aria-hidden="true"></span>
-                            <button type="button" class="input-eye" aria-label="نمایش رمز عبور"></button>
+                            <button type="button" class="input-eye input-eye-admin" aria-label="نمایش رمز عبور"></button>
                         </div>
                     </div>
 
