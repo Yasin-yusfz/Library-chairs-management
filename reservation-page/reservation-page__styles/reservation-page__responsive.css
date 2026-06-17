@@ -36,6 +36,45 @@
     .Login-btn{
         display: none;
     }
+    .filterSearch-top{
+        margin-bottom: 1rem;
+    }
+    .filterSearch-title{
+        display: none;
+    }
+    .searchBox{
+        width: 100%;
+    }
+    .searchBox-svg{
+
+    }
+    .searchBox-input{
+
+    }
+    .searchBox-input::placeholder{
+
+    }
+    .filterSearch-bottom{
+        display: none;
+    }
+    .fliterStatus-btns--desktop{
+        display: none;
+    }
+    .fliterStatus-btn{
+
+    }
+    .fliterStatus-btn--active{
+
+    }
+    .fliterTime-btns--desktop{
+        display: none;
+    }
+    .fliterTime-btn{
+
+    }
+    .mobileFilters-btn{
+        display: flex;
+    }
 }
 
 

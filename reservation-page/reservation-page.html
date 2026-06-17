@@ -10,6 +10,7 @@
     <title>reservation</title>
 </head>
 <body>
+    <div class="backDrop"></div>
     <header class="header">
         <nav class="header-nav">
             <button class="menu-toggle">
@@ -19,7 +20,7 @@
             </button>
             <div class="nav-logo">
                 <div class="nav-logo__img">
-                    <img src="./pictures/file_00000000ac5071f4b8dd601711ee3e0a 1.png" alt="">
+                    <img src="./reservation-page__pictures/file_00000000ac5071f4b8dd601711ee3e0a 1.png" alt="">
                 </div>
                 <div class="nav-logo__text">
                     <h3 class="nav-logo__text-title">LibSeat</h3>
@@ -143,36 +144,89 @@
                     </div>
                 </div>
             </div>
-            <div class="filter&search">
-                <div class="filter&search-top">
-                    <h2 class="filter&search-title">فیلتر و جستجوی صندلی ها</h2>
+            <div class="filterSearch">
+                <div class="filterSearch-top">
+                    <h2 class="filterSearch-title">فیلتر و جستجوی صندلی ها</h2>
                     <div class="searchBox">
                         <div class="searchBox-svg">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M9.58317 18.1248C4.87484 18.1248 1.0415 14.2915 1.0415 9.58317C1.0415 4.87484 4.87484 1.0415 9.58317 1.0415C14.2915 1.0415 18.1248 4.87484 18.1248 9.58317C18.1248 14.2915 14.2915 18.1248 9.58317 18.1248ZM9.58317 2.2915C5.55817 2.2915 2.2915 5.5665 2.2915 9.58317C2.2915 13.5998 5.55817 16.8748 9.58317 16.8748C13.6082 16.8748 16.8748 13.5998 16.8748 9.58317C16.8748 5.5665 13.6082 2.2915 9.58317 2.2915Z" fill="white"/>
-                                <path d="M18.3335 18.9585C18.1752 18.9585 18.0169 18.9002 17.8919 18.7752L16.2252 17.1085C15.9835 16.8669 15.9835 16.4669 16.2252 16.2252C16.4669 15.9835 16.8669 15.9835 17.1085 16.2252L18.7752 17.8919C19.0169 18.1335 19.0169 18.5335 18.7752 18.7752C18.6502 18.9002 18.4919 18.9585 18.3335 18.9585Z" fill="white"/>
+                                <path d="M9.58317 18.1248C4.87484 18.1248 1.0415 14.2915 1.0415 9.58317C1.0415 4.87484 4.87484 1.0415 9.58317 1.0415C14.2915 1.0415 18.1248 4.87484 18.1248 9.58317C18.1248 14.2915 14.2915 18.1248 9.58317 18.1248ZM9.58317 2.2915C5.55817 2.2915 2.2915 5.5665 2.2915 9.58317C2.2915 13.5998 5.55817 16.8748 9.58317 16.8748C13.6082 16.8748 16.8748 13.5998 16.8748 9.58317C16.8748 5.5665 13.6082 2.2915 9.58317 2.2915Z" fill="currentColor"/>
+                                <path d="M18.3335 18.9585C18.1752 18.9585 18.0169 18.9002 17.8919 18.7752L16.2252 17.1085C15.9835 16.8669 15.9835 16.4669 16.2252 16.2252C16.4669 15.9835 16.8669 15.9835 17.1085 16.2252L18.7752 17.8919C19.0169 18.1335 19.0169 18.5335 18.7752 18.7752C18.6502 18.9002 18.4919 18.9585 18.3335 18.9585Z" fill="currentColor"/>
                                 </svg>                                
                         </div>
                         <input type="text" class="searchBox-input" placeholder="جستجو شماره صندلی...">
                     </div>
                 </div>
-                <div class="filter&search-bottom">
-                    <div class="fliterStatus-btns">
-                        <button class="fliterStatus-btn">همه</button>
-                        <button class="fliterStatus-btn">آزاد</button>
-                        <button class="fliterStatus-btn">رزرو شده</button>
-                        <button class="fliterStatus-btn">در حال استفاده</button>
+                <div class="filterSearch-bottom">
+                    <div class="fliterStatus-btns--desktop">
+                        <button class="fliterStatus-btn fliterStatus-btn--active" id="all">همه</button>
+                        <button class="fliterStatus-btn" id="free">آزاد</button>
+                        <button class="fliterStatus-btn" id="reserved">رزرو شده</button>
+                        <button class="fliterStatus-btn" id="using">در حال استفاده</button>
                     </div>
-                    <div class="fliterTime-btns">
+                    <div class="fliterTime-btns--desktop">
                         <button class="fliterTime-btn">20-22</button>
                         <button class="fliterTime-btn">18-20</button>
                         <button class="fliterTime-btn">16-18</button>
                         <button class="fliterTime-btn">14-16</button>
                         <button class="fliterTime-btn">12-14</button>
                         <button class="fliterTime-btn">10-12</button>
-                        <button class="fliterTime-btn">8-10</button>
+                        <button class="fliterTime-btn fliterTime-btn--active">8-10</button>
                     </div>
                 </div>
+                <button class="mobileFilters-btn">
+                    <div class="mobileFilters-btn__content">
+                        <p class="mobileFilters-btn__text">
+                            فیلتر ها
+                        </p>
+                        <div class="mobileFilters-btn__svg">
+                            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4.33301 7.5835H21.6663" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M7.58301 13H18.4163" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M10.833 18.4165H15.1663" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M17.3337 9.74984C18.5303 9.74984 19.5003 8.77979 19.5003 7.58317C19.5003 6.38655 18.5303 5.4165 17.3337 5.4165C16.137 5.4165 15.167 6.38655 15.167 7.58317C15.167 8.77979 16.137 9.74984 17.3337 9.74984Z" fill="currentColor"/>
+                                <path d="M8.66667 15.1668C9.86328 15.1668 10.8333 14.1968 10.8333 13.0002C10.8333 11.8035 9.86328 10.8335 8.66667 10.8335C7.47005 10.8335 6.5 11.8035 6.5 13.0002C6.5 14.1968 7.47005 15.1668 8.66667 15.1668Z" fill="currentColor"/>
+                                <path d="M12.9997 20.5833C14.1963 20.5833 15.1663 19.6133 15.1663 18.4167C15.1663 17.22 14.1963 16.25 12.9997 16.25C11.8031 16.25 10.833 17.22 10.833 18.4167C10.833 19.6133 11.8031 20.5833 12.9997 20.5833Z" fill="currentColor"/>
+                                </svg>                                
+                        </div>
+                    </div>
+                </button>
+                
+            </div>
+            <div class="mobileFilters-menu">
+                    <div class="mobileFilters-menu__head">
+                        <div></div>
+                        <p class="mobileFilters-menu__head-title">فیلتر ها</p>
+                        <button class="mobileFilters-menu__head-closeBtn">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.6983 18.1766C10.4766 18.1766 10.2549 18.0949 10.0799 17.9199C9.74159 17.5816 9.74159 17.0216 10.0799 16.6833L16.6833 10.0799C17.0216 9.74159 17.5816 9.74159 17.9199 10.0799C18.2583 10.4183 18.2583 10.9783 17.9199 11.3166L11.3166 17.9199C11.1533 18.0949 10.9199 18.1766 10.6983 18.1766Z" fill="currentColor"/>
+                                <path d="M17.3016 18.1766C17.0799 18.1766 16.8583 18.0949 16.6833 17.9199L10.0799 11.3166C9.74159 10.9783 9.74159 10.4183 10.0799 10.0799C10.4183 9.74159 10.9783 9.74159 11.3166 10.0799L17.9199 16.6833C18.2583 17.0216 18.2583 17.5816 17.9199 17.9199C17.7449 18.0949 17.5233 18.1766 17.3016 18.1766Z" fill="currentColor"/>
+                                <path d="M17.5002 26.5418H10.5002C4.16516 26.5418 1.4585 23.8352 1.4585 17.5002V10.5002C1.4585 4.16516 4.16516 1.4585 10.5002 1.4585H17.5002C23.8352 1.4585 26.5418 4.16516 26.5418 10.5002V17.5002C26.5418 23.8352 23.8352 26.5418 17.5002 26.5418ZM10.5002 3.2085C5.12183 3.2085 3.2085 5.12183 3.2085 10.5002V17.5002C3.2085 22.8785 5.12183 24.7918 10.5002 24.7918H17.5002C22.8785 24.7918 24.7918 22.8785 24.7918 17.5002V10.5002C24.7918 5.12183 22.8785 3.2085 17.5002 3.2085H10.5002Z" fill="currentColor"/>
+                                </svg>                                
+                        </button>
+                    </div>
+                    <div class="statusFiltersBox">
+                        <p class="statusFiltersBox-title">وضعیت صندلی</p>
+                        <div class="fliterStatus-btns" id="fliterStatus-btns--mobile">
+                            <button class="fliterStatus-btn fliterStatus-btn--active" id="all">همه</button>
+                            <button class="fliterStatus-btn" id="free">آزاد</button>
+                            <button class="fliterStatus-btn" id="reserved">رزرو شده</button>
+                            <button class="fliterStatus-btn" id="using">در حال استفاده</button>
+                        </div>
+                    </div>
+                    <div class="timeFilterBox">
+                        <p class="timeFilterBox-title">بازه زمانی</p>
+                        <div class="fliterTime-btns" id="fliterTime-btns--mobile">
+                            <button class="fliterTime-btn">20-22</button>
+                            <button class="fliterTime-btn">18-20</button>
+                            <button class="fliterTime-btn">16-18</button>
+                            <button class="fliterTime-btn">14-16</button>
+                            <button class="fliterTime-btn">12-14</button>
+                            <button class="fliterTime-btn">10-12</button>
+                            <button class="fliterTime-btn fliterTime-btn--active">8-10</button>
+                        </div>
+                    </div>
+                    <button class="mobileFilters-menu__submitBtn">اعمال فیلتر</button>
             </div>
        </div>
     </main>
