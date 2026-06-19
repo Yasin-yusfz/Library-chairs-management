@@ -51,7 +51,7 @@ body.dark-theme {
     --color-border: #203149;
     --color-input-bg: #1e293b;
     --color-input-focus: #263141;
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.001);
+    --shadow-card: inset 0px 0px 20px 1px rgb(16 43 107 / 59%);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
 }
 
@@ -316,7 +316,6 @@ input:checked+.slider .ball .moon-icon {
     width: 100%;
     padding: 0.9rem 1.1rem;
     font-size: 2.5rem;
-    font-family: inherit;
     color: var(--color-text);
     background: var(--color-input-bg);
     border: 1.5px solid var(--color-border);

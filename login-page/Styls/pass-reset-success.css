@@ -1,0 +1,142 @@
+/* Success Page Styles */
+.success-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.success-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.success-checkmark {
+    margin:  auto 2rem;
+    animation: scaleIn 0.5s ease-out;
+}
+
+.success-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #099F40;
+    margin-bottom: 1.5rem;
+}
+
+.success-description {
+    font-size: 2rem;
+    color: #808080;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.success-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+    font-size: 2.8rem;
+    font-weight: 400;
+    text-align: center;
+    border-radius: 1rem;
+    cursor: pointer;
+    margin-top: 2.2rem;
+    background-color: #2563EB;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .success-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .success-title {
+        font-size: 1.25rem;
+    }
+    
+    .success-description {
+        font-size: 0.875rem;
+    }
+}
+.success-icon {
+    width: 15rem;
+    height: 15rem;
+    margin: 0 auto 24px;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.success-icon-circle {
+    width: 15rem;
+    height: 15rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    position: relative;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4),
+                0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.success-icon-circle::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.success-icon-check {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 15rem;
+    height: 20rem;
+    border-right: 0.9rem solid #10b981;
+    border-bottom: 0.9rem solid #10b981;
+    z-index: 1;
+    animation: checkDraw 0.3s ease-in-out 0.4s both;
+}
+
+@keyframes popIn {
+    0% { 
+        transform: scale(0); 
+        opacity: 0; 
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+}
+
+@keyframes checkDraw {
+    0% { 
+        opacity: 0; 
+        height: 0; 
+        width: 0; 
+    }
+    100% { 
+        opacity: 1; 
+        height: 5rem; 
+        width: 3rem; 
+    }
+}
