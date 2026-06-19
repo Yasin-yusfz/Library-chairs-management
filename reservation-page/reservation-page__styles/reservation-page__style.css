@@ -4,15 +4,26 @@
     --bg-button-primary: #FFFFFF;
     --bg-button-secondary: #FFFFFF;
     --bg-secondary: #F7F9FC;
+    --bg-chair:#F1F5F9;
+    --bg-chair-reserved:rgba(254, 242, 242, 0.95);
+    --bg-chair-using:#FEF3C7;
+    --bg-chair-free:#F0FDF4;
     --text-primary: #3B3735;
     --text-secondary: #3A75F5;
     --text-btn:#FFFFFF;
     --hover-primary: #3A75F5;
     --hover-secondary: #3A75F5;
     --text-white: #FFFFFF;
+    --text-chair--reseved:#991B1B;
+    --text-chair--using:#92400E;
+    --text-chair--free:#166534;
     --border-primary: #CCCCCC;
     --border-secodary: #E0E0E0;
     --border-btn: #DCE7F7;
+    --border-chair:#CBD5E1;
+    --border-chair--reserved:#EF4444;
+    --border-chair--using:#F59E0B;
+    --border-chair--free:#56FF94;
     --svg-color-primary: #CCCCCC;
     --svg-color-secondary: #334155;
 }
@@ -22,13 +33,25 @@
     --bg-secondary: #020D21;
     --bg-button-primary: #3A75F5;
     --bg-button-secondary: #0A1730;
+    --bg-chair:#102341;
+    --bg-chair-reserved:rgba(239, 68, 68, 0.12);
+    --bg-chair-using:rgba(245, 158, 11, 0.12);
+    --bg-chair-free:rgba(34, 197, 94, 0.12);
     --text-primary: #FFFFFF;
     --text-secondary: #FFFFFF;
     --text-btn:#08162E;
+    --text-chair:#64748B;
+    --text-chair--reseved:#FCA5A5;
+    --text-chair--using:#FCD34D;
+    --text-chair--free:#86EFAC;
     --hover-primary: #3A75F5;
     --hover-secondary: #2B5AC4;
     --border-primary: #15325C;
     --border-btn: #1E3A5F;
+    --border-chair:#1E3A5F;
+    --border-chair--reserved:#EF4444;
+    --border-chair--using:#F59E0B;
+    --border-chair--free:#22C55E;
     --svg-color-primary: #FFFFFF;
     --svg-color-secondary: #2563EB;
     --border-secodary: #0F274A;
@@ -401,7 +424,7 @@ main
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     width: clamp(24.2rem, 37vw, 30.1rem);
     display: flex;
-    justify-content: end;
+    justify-content: space-between;
     align-items: center;
     gap: 2rem;
     background-color: var(--bg-primary);
@@ -698,4 +721,88 @@ Fliter & Search Box
     color: var(--text-btn);
     background-color: #2563EB;
     border-radius: 1rem;
+}
+
+.seatsBox {
+    background-color: var(--bg-primary);
+    border-radius: 1rem;
+    padding: 3rem 3rem;
+    margin-top: 5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.seatsWrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    direction: rtl;
+}
+
+.seatsRow {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    min-width: 1200px; /* زیر این عرض اسکرول میخوره */
+    width: 100%;
+    margin-bottom: 1.5rem;
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+.seats {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    flex: 1;
+    gap: 0;
+    justify-content: space-between; /* در دسکتاپ فضا رو پر میکنه */
+}
+
+.seat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-chair);
+    border-radius: 0.5rem;
+    background-color: var(--bg-chair);
+    color: var(--text-chair);
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    box-sizing: border-box;
+}
+
+.seat--reserved {
+    color: var(--text-chair--reseved);
+    background-color: var(--bg-chair-reserved);
+    border: 1px solid var(--border-chair--reserved);
+}
+
+.seat--using {
+    color: var(--text-chair--using);
+    background-color: var(--bg-chair-using);
+    border: 1px solid var(--border-chair--using);
+}
+
+.seat--free {
+    color: var(--text-chair--free);
+    background-color: var(--bg-chair-free);
+    border: 1px solid var(--border-chair--free);
+}
+
+.rowLabel {
+    color: var(--text-primary);
+    flex-shrink: 0;
+    width: 1.5rem;
+    text-align: center;
+}
+
+.seatsGuides {
+    display: flex;
+    direction: rtl;
+    margin-top: 1rem;
+    gap: 1.5rem;
 }
