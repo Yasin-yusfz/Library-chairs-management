@@ -591,7 +591,6 @@ body {
 
 .sun-icon {
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f59e0b;
     display: block;
@@ -599,7 +598,6 @@ body {
 
 .moon-icon {
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f8fafc;
     display: none;
