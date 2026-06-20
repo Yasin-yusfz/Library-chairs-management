@@ -85,14 +85,6 @@
 
 
 @media (max-width: 768px) {
-    .seatsBox {
-        background-color: var(--bg-primary);
-        border-radius: 1rem;
-        padding: 3rem 3rem;
-        margin-top: 3rem;
-        width: 100%;
-        box-sizing: border-box;
-    }
 
     .seatsWrapper {
         width: 100%;
@@ -110,12 +102,9 @@
         align-items: center;
         gap: 3rem;
         min-width: auto;
-        min-height: 71.5rem;
-        /* زیر این عرض اسکرول میخوره */
+        min-height: 90.5rem;
         width: auto;
         margin-bottom: 0;
-        direction: rtl;
-        box-sizing: border-box;
     }
 
     .seats {
@@ -129,58 +118,29 @@
     }
 
     .seat {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         min-width: 4.7rem;
         padding: 0.5rem 1rem;
-        border: 1px solid var(--border-chair);
-        border-radius: 0.5rem;
-        background-color: var(--bg-chair);
-        color: var(--text-chair);
         white-space: nowrap;
         flex-shrink: 0;
         font-size: 1.4rem;
-        box-sizing: border-box;
     }
 
-    .seat--reserved {
-        color: var(--text-chair--reseved);
-        background-color: var(--bg-chair-reserved);
-        border: 1px solid var(--border-chair--reserved);
-    }
 
-    .seat--using {
-        color: var(--text-chair--using);
-        background-color: var(--bg-chair-using);
-        border: 1px solid var(--border-chair--using);
-    }
-
-    .seat--free {
-        color: var(--text-chair--free);
-        background-color: var(--bg-chair-free);
-        border: 1px solid var(--border-chair--free);
-    }
-
-    .rowLabel {
-        color: var(--text-primary);
-        flex-shrink: 0;
-        width: 1.5rem;
-        text-align: center;
-    }
-
-    .seatsGuides {
-        display: flex;
-        direction: rtl;
-        margin-top: 1rem;
-        gap: 1.5rem;
-    }
 }
 
 @media (max-width: 540px) {
     .seatsWrapper {
-        
         justify-content: space-between;
+    }
+    .seatsGuides{
+        gap: 1.5rem;
+    }
+    .seatsGuide{
+        font-size: 1.2rem;
+    }
+    .seatsGuide::before{
+        width: 0.5rem;
+        height: 0.5rem;
     }
 
 }
@@ -191,5 +151,8 @@
         height: auto;
         padding: 0.5rem 0.5rem;
         font-size: 1.2rem;
+    }
+    .seatsGuides{
+        gap: 1rem;
     }
 }
