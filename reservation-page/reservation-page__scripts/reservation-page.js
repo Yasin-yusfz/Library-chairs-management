@@ -15,11 +15,10 @@ const mobileFiltersMenu = document.querySelector(".mobileFilters-menu");
 
 
 menuToggle.addEventListener('click', () => {
-    // کلاس open را اضافه یا حذف می‌کند
     menuToggle.classList.toggle('open');
     hamburgerMenu.classList.toggle('hamburger-menu--active');
+    backDrop.classList.toggle("backDrop--show");
     
-    // در اینجا می‌توانید کد باز و بسته شدن منوی کشویی اصلی را هم بنویسید
 });
 
 // ۲. بررسی اینکه آیا قبلاً تمی در حافظه ذخیره شده است یا خیر

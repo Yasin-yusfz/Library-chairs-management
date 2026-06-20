@@ -5,6 +5,20 @@
     }
 }
 
+@media (max-width: 1400px){
+    .filterSearch-title{
+        font-size: 1.8rem;
+    }
+    .fliterStatus-btns--desktop{
+        font-size: 1.4rem;
+        margin-left: 5rem;
+    }
+
+    .fliterTime-btns--desktop{
+        font-size: 1.4rem;
+    }
+}
+
 @media (max-width: 1200px) {
     .nav-items {
         width: 45rem;
@@ -14,6 +28,18 @@
         gap: clamp(1rem,2vw,5rem);
         
       }
+
+    .Login-btn{
+        padding: 0.3rem 2rem;
+    }
+
+    .theme-switch-wrapper{
+        transform: scale(0.8);
+    }
+
+    .page-title{
+        font-size: 1.4rem;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -21,6 +47,9 @@
 
     .nav-items {
         width: 40rem;
+    }
+    .nav-item{
+        font-size: 1.4rem;
     }
 }
 
@@ -42,6 +71,10 @@
 
     .Login-btn {
         display: none;
+    }
+
+    .page-title{
+        text-align: center;
     }
 
     .filterSearch-top {
@@ -421,6 +454,16 @@
       }
 
 
+}
+
+@media (max-width: 625px) {
+    .state-cards{
+        flex-direction: column;
+    }
+    .state-card{
+        width: 80%;
+        justify-content: space-between;
+    }
 }
 
 @media (max-width: 540px) {
