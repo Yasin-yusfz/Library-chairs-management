@@ -43,6 +43,11 @@
     .better-experience__boxes{
         margin-top: 5rem;
     }
+    .footerCols{
+        width: calc(100% - 42rem);
+        gap: clamp(1rem,2vw,5rem);
+        
+    }
 }
 
 @media (max-width: 1024px) {
@@ -94,11 +99,96 @@
     .better-experience__box-svg{
         padding: 0.5rem;
     }
+    
+    /* ============================================================
+    Footer
+  ============================================================ */
+
+
+  .footer-newsletter__text h3 {
+    font-size: 2.2rem;
+   }
+ 
+   .footer-newsletter__form {
+     padding: 0.5rem 0.7rem;
+   }
+ 
+   .footerCols{
+     width: 100%;
+     justify-content: center;
+     gap: 0;
+   }
+ 
+   .footer-col--about {
+     min-width: 80%;
+     text-align: center;
+     margin-right: auto;
+     margin-left: auto;
+    }
+   
+   .footer-col--about h2 {
+     font-size: 1.8rem;
+   }
+ 
+   .footer-col__title {
+     font-size: 1.8rem;
+   }
 }
 
 
+@media (max-width: 835px) {
+   
+
+ .footer-newsletter__inner {
+  justify-content: center;
+ }
+
+ .footer-newsletter__text{
+   width: 100%;
+   text-align: center;
+ }
+
+
+ .footer-newsletter__form {
+   width: 100%;
+   justify-content: space-between;
+ }
+
+ 
+
+ .footer-col--about h2 {
+   font-size: 2.2rem;
+ }
+
+
+ .footer-col{
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   max-width: 25rem;
+ }
+
+ 
+ .footer-logo-badge {
+   width: 4rem;
+   height: 4rem;
+ }
+
+ 
+
+ .social-link {
+  width: 3.5rem;
+  height: 3.5rem;
+ }
+
+ 
+}
+
 
 @media (max-width: 768px) {
+    .header-btns{
+        flex-wrap: wrap;
+    }
     .footer-newsletter {
         padding: 20px 20px;
       }
@@ -125,8 +215,11 @@
         gap: 32px;
       }
 
+      .footerCols{
+        margin-top: 4rem;
+      }
+
       .footer-col--about {
-        max-width: 100%;
         max-height: 8rem;
       }
 
@@ -135,7 +228,7 @@
       }
 
       .footer-bottom__inner {
-        flex-direction: column;
+        flex-direction: column-reverse;
         align-items: center;
         text-align: center;
       }
@@ -143,6 +236,20 @@
       .footer-bottom__right {
         align-items: center;
       }
+}
+
+@media (max-width: 540px) {
+    .footer-col--about h2{
+        font-size: 2rem;
+    }
+
+    .footer-col--about p{
+        font-size: 1.2rem;
+    }
+
+    .footer-col__title{
+        font-size: 1.6rem;
+    }
 }
 
 @media (max-width: 480px) {

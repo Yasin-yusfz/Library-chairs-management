@@ -72,6 +72,7 @@ body {
     right: 0;
     top: 0;
     padding: 1rem 1.5rem;
+    z-index: 1000;
 }
 
 
@@ -537,7 +538,7 @@ summary::-webkit-details-marker {
 }
 
 .faq-question {
-    font-size: clamp(0.95rem, 2vw, 1.8rem);
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
     color: var(--text-primary);
     transition: color 0.3s;
 }
@@ -585,7 +586,8 @@ summary::-webkit-details-marker {
     Footer
   ============================================================ */
 
-.site-footer {
+  .site-footer {
+    margin-top: 5rem;
     background-color: var(--footer-bg-primary);
     border-top: 1px solid var(--footer-border);
     font-family: 'Vazirmatn', sans-serif;
@@ -715,9 +717,18 @@ summary::-webkit-details-marker {
     color: var(--footer-text-secondary);
   }
 
+  .footerCols{
+    display: flex;
+    width: calc(100% - 42rem);
+    justify-content: center;
+    gap: clamp(1rem,5vw,7rem);
+    
+  }
+
   /* ---- Quick Links Column ---- */
   .footer-col--links {
     flex: 1 1 160px;
+    max-width: 25rem;
   }
 
   .footer-col__title {
@@ -768,6 +779,8 @@ summary::-webkit-details-marker {
   /* ---- Contact Column ---- */
   .footer-col--contact {
     flex: 1 1 200px;
+    max-width: fit-content;
+
   }
 
   .footer-contact-list {
@@ -926,3 +939,19 @@ summary::-webkit-details-marker {
     align-items: center;
     gap: 6px;
   }
+
+  .backDrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    display: none;
+}
+
+.backDrop--show{
+    display: block;
+}

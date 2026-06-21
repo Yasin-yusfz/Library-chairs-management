@@ -5,6 +5,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const hamburgerMenu = document.querySelector(".hamburger-menu");
 const headerImg = document.querySelector(".header-content_image-img");
 const items = document.querySelectorAll('.faq-item');
+const backDrop = document.querySelector(".backDrop");
 
 
 function updateThemeImage(theme) {
@@ -14,11 +15,9 @@ function updateThemeImage(theme) {
 }
 
 menuToggle.addEventListener('click', () => {
-    // کلاس open را اضافه یا حذف می‌کند
     menuToggle.classList.toggle('open');
     hamburgerMenu.classList.toggle('hamburger-menu--active');
-    
-    // در اینجا می‌توانید کد باز و بسته شدن منوی کشویی اصلی را هم بنویسید
+    backDrop.classList.toggle("backDrop--show");
 });
 
 // ۲. بررسی اینکه آیا قبلاً تمی در حافظه ذخیره شده است یا خیر
