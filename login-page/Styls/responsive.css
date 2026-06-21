@@ -1,0 +1,115 @@
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (max-width: 970px) {
+
+    .container {
+        margin: 2rem auto;
+        flex-direction: row;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .top-bar {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+         width: 425.6px;
+        max-width: 780px;
+    }
+
+    .login-banner {
+        display: contents;
+        width: 100%;
+    }
+
+    .login-banner__img {
+        display: none;
+    }
+
+    .login-banner__img img {
+        display: none;
+    }
+
+    .login-banner-info {
+        display: none;
+    }
+
+    .theme-switch-wrapper{
+        align-items: center;
+    }
+
+    .login-right {
+        display: contents;
+        width: 100%;
+        max-width: 780px;
+        justify-content: center;
+    }
+
+    .login-card{
+        width: 100%;
+        max-width: 780px;
+    }
+
+
+}
+
+
+@media (max-width:576px) {
+
+    html {
+        font-size: 7px;
+    }
+
+    .container {
+        flex-direction: column;
+        width: 92%;
+        margin: 2rem auto;
+        flex-wrap: wrap;
+    }
+
+    .top-bar {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .login-banner {
+        display: contents;
+        width: 100%;
+        height: auto;
+        justify-content: center;
+    }
+
+    .login-banner__img {
+        display: none;
+    }
+
+    .login-banner__img img {
+        display: none;
+    }
+
+
+    .login-right {
+        display: contents;
+        width: 100%;
+        max-width: 780px;
+        justify-content: center;
+    }
+
+    .login-banner-info,
+    .login-banner__info-icon,
+    .login-hero__info-title,
+    .login-hero__info-sub {
+        display: none;
+    }
+
+    .btn-login--icon{
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+}
