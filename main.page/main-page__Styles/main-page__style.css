@@ -453,6 +453,8 @@ input:checked+.slider .ball .moon-icon {
     display: flex;
     margin-top: 6rem;
     gap: clamp(2rem,3.125vw,5rem);
+    margin-right: auto;
+    margin-left: auto;
 }
 .better-experience__box{
     display: flex;
