@@ -114,9 +114,9 @@ body {
 .login-card {
     display: flex;
     flex-direction: column;
-    min-width: 53.2rem;
+    min-width: 50rem;
     width: auto;
-    min-height: 78.6rem;
+    min-height: 75rem;
     height: auto;
     justify-content: center;
     align-items: center;

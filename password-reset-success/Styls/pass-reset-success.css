@@ -265,10 +265,6 @@ input:checked+.slider .ball .moon-icon {
 }
 
 
-
-
-
-
 @keyframes scaleIn {
     from {
         transform: scale(0);
