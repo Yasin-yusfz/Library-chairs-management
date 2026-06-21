@@ -317,7 +317,6 @@ input:checked+.slider .ball .moon-icon {
 /* Responsive */
 @media (max-width: 480px) {
     .top-bar {
-        flex-direction: row;
         justify-content: space-between;
         gap: var(--spacing-sm);
         padding: var(--spacing-xs);
