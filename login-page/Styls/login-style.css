@@ -351,8 +351,8 @@ body {
 .input-eye {
     position: absolute;
     left: 1.4rem;
-    width: 3rem;
-    height: 3rem;
+    width: 3.2rem;
+    height: 3.2rem;
     border: none;
     background: url('../icons/eye.svg') no-repeat center / 20px;
     opacity: 0.58;
@@ -591,7 +591,6 @@ body {
 
 .sun-icon {
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f59e0b;
     display: block;
@@ -599,7 +598,6 @@ body {
 
 .moon-icon {
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f8fafc;
     display: none;

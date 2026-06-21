@@ -1,0 +1,131 @@
+/* ========================================
+   Tablet 
+   ======================================== */
+@media (max-width: 970px) {
+    .layout__container {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+    }
+
+    .banner {
+        padding: var(--spacing-md);
+    }
+
+    .banner__img {
+        max-width: 44rem;
+    }
+
+    .card {
+        padding: var(--spacing-lg);
+        max-width: 48rem;
+    }
+
+    .card__title {
+        font-size: 3.8rem;
+        font-weight: 550;
+    }
+
+    .card__description {
+        font-size: 2.5rem;
+    }
+
+    .form-label,
+    .btn {
+        font-size: 2.2rem;
+    }
+
+    .form-input {
+        font-size: 1.8rem;
+    }
+
+    .login-text {
+        font-size: 1.9rem;
+    }
+
+}
+
+/* ========================================
+   Mobile (480px and below)
+   ======================================== */
+@media (max-width: 576px) {
+    body {
+        background-color: var(--color-bg-card);
+    }
+
+    .container {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        width: 100%;
+    }
+
+    .layout {
+        width: 99%;
+    }
+
+    .top-bar {
+        gap: var(--spacing-sm);
+    }
+
+    .top-bar {
+        flex-direction: row;
+        gap: var(--spacing-xs);
+        justify-content: space-between;
+    }
+
+    .brand__name {
+        font-size: 2.5rem;
+    }
+
+    .brand__logo {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .banner {
+        display: none;
+    }
+
+
+    .card {
+        padding: var(--spacing-md);
+        border: none;
+        box-shadow: none;
+    }
+
+    .card:hover {
+        box-shadow: none;
+    }
+
+    .card__title {
+        font-size: 5rem;
+        font-weight: 500;
+
+    }
+
+    .card__description {
+        font-size: 2.5rem;
+        margin-bottom: 4.7rem;
+    }
+
+    .form {
+        gap: 4.5rem;
+    }
+
+    .form-label {
+        font-size: 2.2rem;
+    }
+
+    .form-input {
+        padding: 0.75rem 0.875rem;
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 2.2rem;
+    }
+
+    .login-text {
+        font-size: 2rem;
+    }
+
+}
