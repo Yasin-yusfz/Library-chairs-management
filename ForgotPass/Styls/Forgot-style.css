@@ -70,10 +70,8 @@ body {
    Container
    ======================================== */
 .container {
-    max-width: 175rem;
-    margin: auto 4rem;
-    padding: var(--spacing-sm);
-    min-height: 100vh;
+    padding: var(--spacing-xl) 3rem ;
+    min-height: 96vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
