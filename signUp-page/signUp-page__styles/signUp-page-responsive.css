@@ -1,0 +1,244 @@
+
+@media screen and (max-width:1550px) {
+    .main{
+        margin-right: 70px;
+    }
+}
+
+@media screen and (max-width:1400px) {
+    .main{
+        margin-right: 120px;
+    }
+    .main__choase-who{
+       margin-right: -110px;
+    }
+    .img{
+       right: 494px;
+    }
+   }
+   
+   @media screen and (max-width:1300px) {
+        .main{
+            margin-right: 210px;
+        }   
+    .main__choase-who{
+           margin-right: -150px;
+       }
+       .admin{
+           width: 268px;
+           height: 296px;
+       }
+       .student{
+           width: 268px;
+           height: 296px;
+   }
+   .img{
+       width: 590px;
+       height: 546px;
+       right: 324px;
+   }
+   .main__title_h1{
+       font-size: 28px;
+   }
+   .choase__who__title_text{
+       font-size: 20px;
+       margin-bottom: 40px;
+   }
+   .student_title{
+       font-size: 25px;
+       line-height: 26px;
+   }
+   .student_text{
+       font-size: 20px;
+       line-height: 31px;
+   }
+   .admin_title{
+       font-size: 25px;
+       line-height: 26px;
+   }
+   .admin_text{
+       font-size: 20px;
+       line-height: 31px;
+   }
+
+   @media screen and (max-width:1200px) {
+        .main{
+            margin-right: 160px;
+        }
+   }
+   
+   }
+   
+   @media screen and (max-width:1100px) {
+        .main{
+            margin-right: 200px;
+        }
+        .student_conteaneer{
+           height: auto;
+        }
+       .student{
+           width: 228px;
+           height: 266px;
+       }
+       .admin{
+           width: 228px;
+           height: 266px;
+       }
+       .admin_conteaner{
+           height: auto;
+       }
+       .main{
+           margin-top: 110px;
+       }
+       .img{
+           width: 520px;
+           height: 526px;
+           right: 274px;
+       }
+   
+   }
+   
+   @media screen and (max-width:992px) {
+       .admin{
+           padding: 0;
+           width: 308px;
+           height: 356px;
+       }
+   
+       .student{
+           padding: 0;
+           width: 308px;
+           height: 356px;
+       }
+       .img{
+           display: none;
+   
+       }
+       .main__choase-who{
+           position:sticky;
+       }
+       .main{
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+       }
+       .main__choase-who{
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+       }
+   }
+   
+   @media screen and (max-width:768px) {
+       .student-and-admin{
+           flex-direction: column-reverse;
+           gap: 40px;
+       }
+       .header__title-svg{
+           display: none;
+       }
+   
+       .header__title{
+           display: none;
+       }
+       .header__title-in-mobile{
+           display: flex;
+           align-items: center;
+           width: 100%;
+           justify-content: center;
+   
+       }
+   
+       .header__img-mobile{
+           display: inline-block;
+           left: 0;
+           position: sticky;
+       }
+   
+       .header__title-mobile{
+           display: inline-block;
+           font-size: 24px;
+           line-height: 34px;
+           color: var(--text-color);
+           margin-left: 70px;
+       }
+   
+       .header__img__title_conteaner{
+           display: flex;
+           flex-direction: left;
+           position: absolute;
+           left: 0;
+           margin-left: 40px;
+       }
+   
+       .header{
+           justify-content: center;
+           display: flex;
+           width: 100%;
+       }
+   
+       .header__conteaner{
+           width: 100%;
+       }
+   
+       .admin{
+           width: 508px;
+           height: 296px;
+       }
+   
+       .admin_text{
+           width: 400px;
+           font-size: 26px;
+       }
+   
+       .student{
+           width: 508px;
+           height: 296px;
+       }
+   
+       .student_text{
+           width: 360px;
+           font-size: 26px;  
+       }
+       .choase-who_title{
+           display: none;
+       }
+   
+       .main__choase-who{
+       }
+   
+       .footer{
+           display: none;
+       }
+       .header{
+           margin-top: 20px;
+       }
+   
+   
+   }
+   
+   @media screen and (max-width:688px){
+       .main__choase-who{
+           transform: scale(0.96);
+       }
+       .theme-switch-wrapper{
+        transform: scale(0.55);
+       }
+   }
+   
+   @media screen and (max-width:576px) {
+       .admin{
+           width: 408px;
+   
+       }
+       .student{
+           width: 408px;
+       }
+       .main__choase-who{
+       }
+   }
+   
+   @media screen and (max-width:531px) {
+       .main__choase-who{
+       }
+   }
