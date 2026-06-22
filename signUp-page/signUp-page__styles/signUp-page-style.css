@@ -36,7 +36,7 @@ body{
 .theme-switch-wrapper {
     display: flex;
     align-items: center;
-    transform: scale(0.65);
+    transform: scale(0.55);
 }
 
 .theme-switch {
@@ -196,16 +196,21 @@ input:checked+.slider .ball .moon-icon {
 }
 
 .main__title_h1{
-    font-size: 42px;
+    font-size: 35px;
     font-weight: bold;
     margin: 0;
     color: var(--text-color);
 }
 
+#main__title_h1--main{
+    margin: 0 10px;
+}
+
 
 .choase__who__title_text{
     margin-bottom: 60px;
-    font-size: 24px;
+    margin-top: 0;
+    font-size: 22px;
     color: var(--text-color);
 }
 
@@ -254,10 +259,11 @@ input:checked+.slider .ball .moon-icon {
  margin: 0;
  margin-top: 30px;
  color: var(--text-color-dark);
+ font-size: 23px;
 }
 
 .admin_text{
-    font-size: 24px;
+    font-size: 20px;
     line-height: 36px;
     color: var(--text-color-dark);
     font-style: normal;
@@ -303,13 +309,13 @@ input:checked+.slider .ball .moon-icon {
 
 .student_title{
     margin: 0;
-    font-size: 32px;
+    font-size: 23px;
     line-height: 36px;
     color: var(--text-color-dark);
 }
 
 .student_text{
-    font-size: 24px;
+    font-size: 20px;
     line-height: 36px;
     color: var(--text-color-dark);
     font-style: normal;
