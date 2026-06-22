@@ -20,7 +20,7 @@
 
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, .06);
     --shadow-md: 0 8px 28px rgba(0, 0, 0, .09);
-    --shadow-lg: 0 0 15px 0 rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0px 0px 12px 1px rgb(0 0 0 / 20%);
     --shadow-btn: 0 8px 24px rgba(37, 99, 235, 1);
 
     --blur: blur(18px);
@@ -60,7 +60,7 @@
 
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, .35);
     --shadow-md: 0 0 8px 0 rgba(0, 0, 0, .50);
-    --shadow-lg: 0 20px 56px rgba(0, 0, 0, .65);
+    --shadow-lg:inset 0px 0px 20px 1px rgb(16 43 107 / 59%);
     --shadow-btn: 0 8px 24px rgba(79, 131, 255, .38);
 
     --sun-opacity: 0;

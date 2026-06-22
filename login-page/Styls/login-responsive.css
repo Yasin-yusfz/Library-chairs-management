@@ -8,7 +8,7 @@
     .container {
         margin: 2rem auto;
         justify-content: center;
-        gap: 8rem;
+        gap: 3rem;
         flex-wrap: wrap;
         align-items: center;
     }
@@ -16,8 +16,8 @@
     .top-bar {
         justify-content: space-between;
         flex-direction: row-reverse;
-        width: 425.6px;
-        max-width: 780px;
+        width: 64rem;
+        max-width: 70rem;
         padding-inline: 2rem;
     }
 
@@ -29,11 +29,6 @@
         display: inline-flex;
         max-width: 4.5rem;
         min-height: 4.5rem;
-    }
-
-    .login-banner {
-        display: contents;
-        width: 100%;
     }
 
     .login-banner__img {
@@ -53,15 +48,16 @@
     }
 
     .login-right {
-        display: contents;
         width: 100%;
-        max-width: 780px;
+        max-width: 70rem;
         justify-content: center;
+        padding: 3rem 3.5rem;
     }
 
     .login-card {
-        width: 100%;
-        max-width: 780px;
+        padding: 0 3.5rem;
+        max-width: 53rem;
+        gap: 1rem;
     }
 
 
