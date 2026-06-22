@@ -5,10 +5,21 @@
     .layout__container {
         flex-direction: column;
         gap: var(--spacing-lg);
+        margin: 2rem auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .top-bar {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+        max-width: 120rem;
+        padding-inline: 2rem;
     }
 
     .banner {
-        padding: var(--spacing-md);
+        display: none;
     }
 
     .banner__img {
@@ -16,8 +27,9 @@
     }
 
     .card {
-        padding: var(--spacing-lg);
-        max-width: 48rem;
+        padding: var(--spacing-xl) 3.5rem;
+        max-width: 53rem;
+        gap: 2rem;
     }
 
     .card__title {
