@@ -3,29 +3,42 @@
    ======================================== */
 @media (max-width: 970px) {
     .container {
-        padding: var(--spacing-md);
+        margin: 2rem auto;
+        gap: 3rem;
+        flex-wrap: wrap;
+
+    }
+
+    .top-bar {
+        justify-content: space-between;
+        flex-direction: row-reverse;
+        padding-inline: 2rem;
+    }
+
+    .brand__name {
+        font-size: 2.8rem;
+    }
+
+    .brand__logo {
+        display: inline-flex;
+        max-width: 4.5rem;
+        min-height: 4.5rem;
     }
 
     .main {
         flex-direction: column;
         gap: var(--spacing-xl);
         align-items: center;
+        justify-content: center;
     }
 
     .banner {
-        padding: var(--spacing-md);
-        order: 1;
-    }
-
-    .banner__img {
-        max-width: 44rem;
+        display: none;
     }
 
     .card {
-        padding: var(--spacing-xl);
-        max-width: 55rem;
-        width: 100%;
-        order: 2;
+        max-width: 70rem;
+        gap: 1rem;
     }
 
     .card__title {
@@ -39,12 +52,16 @@
 
     .form-label,
     .btn {
-        font-size: 2.4rem;
+        font-size: 2rem;
     }
 
     .form-input {
         font-size: 2rem;
-        height: 4.5rem;
+        height: 5.5rem;
+    }
+
+    .verify-form {
+        gap: var(--spacing-xl);
     }
 
     .verification-code__input {
@@ -81,7 +98,6 @@
 
     /* Header */
     .top-bar {
-        flex-direction: row;
         justify-content: space-between;
         gap: var(--spacing-sm);
         padding: var(--spacing-xs);
@@ -94,11 +110,12 @@
 
     .brand__name {
         font-size: 2.8rem;
+        font-weight: 500;
     }
 
     .brand__logo {
-        max-width: 4rem;
-        min-height: 4rem;
+        max-width: 4.5rem;
+        min-height: 4.5rem;
     }
 
     .theme-switch {

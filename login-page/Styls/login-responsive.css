@@ -10,15 +10,16 @@
         justify-content: center;
         gap: 3rem;
         flex-wrap: wrap;
-        align-items: center;
     }
 
     .top-bar {
         justify-content: space-between;
         flex-direction: row-reverse;
-        width: 64rem;
-        max-width: 70rem;
         padding-inline: 2rem;
+    }
+
+    .login-main{
+        justify-content: center;
     }
 
     .brand__name {
@@ -35,20 +36,11 @@
         display: none;
     }
 
-    .login-banner__img img {
-        display: none;
-    }
-
-    .login-banner-info {
-        display: none;
-    }
-
     .theme-switch-wrapper {
         align-items: center;
     }
 
     .login-right {
-        width: 100%;
         max-width: 70rem;
         justify-content: center;
         padding: 3rem 3.5rem;
