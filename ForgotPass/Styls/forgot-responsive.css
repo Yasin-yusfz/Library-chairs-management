@@ -74,11 +74,11 @@
 
     .container {
         padding: var(--spacing-sm) var(--spacing-lg);
-        width: 89%;
     }
 
     .layout {
         width: 99%;
+        padding: auto;
     }
 
     .top-bar {

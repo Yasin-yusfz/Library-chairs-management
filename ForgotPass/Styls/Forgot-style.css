@@ -115,7 +115,7 @@ body {
     align-items: center;
     line-height: 2.5;
     font-weight: 700;
-    color: var(--text);
+    color: #3B3735;
     letter-spacing: 0%;
     transition: color var(--transition);
 }
@@ -217,10 +217,9 @@ input:checked+.slider .ball .moon-icon {
     display: flex;
     align-items: center;
     width: 100%;
-    max-width: 175rem;
-    justify-content: space-around;
+    justify-content: space-evenly;
     flex-direction: row-reverse;
-    padding: 0 0.5rem;
+    padding: 0 5.5rem;
 }
 
 /* ========================================
@@ -235,7 +234,7 @@ input:checked+.slider .ball .moon-icon {
 
 .banner__img {
     width: 100%;
-    max-width: 45rem;
+    max-width: 48rem;
     overflow: hidden;
     transition: transform var(--transition-slow);
 }

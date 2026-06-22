@@ -42,7 +42,7 @@
     align-items: center;
     line-height: 2.5;
     font-weight: 700;
-    color: var(--text);
+    color: #3B3735;
     letter-spacing: 0%;
     transition: color var(--transition);
 }
@@ -310,35 +310,35 @@ input:checked+.slider .ball .moon-icon {
 
 /* Responsive */
 @media(max-width: 970px) {
-    html{
+    html {
         font-size: 7px;
     }
+
     .top-bar {
         justify-content: space-between;
         flex-direction: row-reverse;
         padding-inline: 2.1rem;
     }
 
+    .brand {
+        gap: 1rem;
+    }
+
     .brand__name {
-        font-size: 2.9rem;
+        font-size: 3.5rem;
         font-weight: 500;
     }
 
     .brand__logo {
         display: inline-flex;
-        max-width: 4.1rem;
-        min-height: 4.1rem;
+        max-width: 4.5rem;
+        min-height: 4.5rem;
     }
 
 }
 
 
 @media (max-width: 480px) {
-     .brand {
-        gap: var(--spacing-xs);
-        min-height: auto;
-    }
-
     .brand__name {
         font-size: 2.8rem;
     }
