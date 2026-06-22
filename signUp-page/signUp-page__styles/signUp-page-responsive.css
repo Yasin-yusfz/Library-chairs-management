@@ -84,7 +84,7 @@
            width: 228px;
            height: 266px;
        }
-       .admin_conteaner{
+       .admin_container{
            height: auto;
        }
        .main{
@@ -163,7 +163,7 @@
            margin-left: 70px;
        }
    
-       .header__img__title_conteaner{
+       .header__img__title_container{
            display: flex;
            flex-direction: left;
            position: absolute;
@@ -177,7 +177,7 @@
            width: 100%;
        }
    
-       .header__conteaner{
+       .header__container{
            width: 100%;
        }
    

@@ -143,7 +143,7 @@ input:checked+.slider .ball .moon-icon {
 /* فونت */
 @font-face{
     font-family: 'vazirfont';
-    src: url(/Vazirmatn-Regular.ttf);
+    src: url(../Vazir.ttf);
 }
 
 

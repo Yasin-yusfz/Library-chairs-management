@@ -11,7 +11,7 @@ const backDrop = document.querySelector(".backDrop");
 function updateThemeImage(theme) {
     if (!headerImg) return;
 
-    headerImg.src = (theme === 'dark') ? "./main-page__pictures/header-dark.jpg" : "./main-page__pictures/header-light.png";
+    headerImg.src = (theme === 'dark') ? "./main-page__pictures/main-page-banner-dark.png" : "./main-page__pictures/header-light.png";
 }
 
 menuToggle.addEventListener('click', () => {

@@ -1,5 +1,6 @@
 /* Define variables*/
 :root {
+    --bg-header:#FFFFFF;
     --bg-primary: #FFFFFF;
     --bg-button:#FFFFFF;
     --bg-secondary: #3A75F5;
@@ -19,7 +20,8 @@
 }
 
 [data-theme="dark"] {
-    --bg-primary:#0F172A;
+    --bg-header:#08162E;
+    --bg-primary:#020D21;
     --bg-secondary:#3A75F5;
     --bg-button:#3A75F5;
     --text-primary: #FFFFFF;
@@ -29,10 +31,10 @@
     --border-primary:#FFFFFF;
     --svg-bg:#0E111A;
     --svg-color:#2563EB;
-    --footer-bg-primary:#111a30;
+    --footer-bg-primary:#08162E;
     --footer-bg-secondary:#131d35;
     --footer-text-secondary:#99a3b3;
-    --footer-border:#3B3735;
+    --footer-border:#15325c;
     --footer-svg:#FFFFFF;
 }
 
@@ -64,7 +66,7 @@ body {
     align-items: center;
     justify-content: space-between;
     color: var(--text-primary);
-    background-color: var(--bg-primary);
+    background-color: var(--bg-header);
     width: 100%;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: fixed;
@@ -118,6 +120,7 @@ body {
 .nav-logo {
     display: flex;
     align-items: center;
+    cursor: pointer;
 }
 
 .nav-logo__img {
@@ -813,7 +816,7 @@ summary::-webkit-details-marker {
      BOTTOM BAR
   ============================================================ */
   .footer-bottom {
-    background-color: var(--footer-bg-secondary);
+    background-color: var(--footer-bg-primary);
     border-top: 1px solid var(--footer-border);
     padding: 20px 40px;
   }

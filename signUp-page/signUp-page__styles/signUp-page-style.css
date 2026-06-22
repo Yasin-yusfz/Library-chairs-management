@@ -130,7 +130,7 @@ input:checked+.slider .ball .moon-icon {
  margin-left: 80px;
 }
 
-.header__conteaner{
+.header__container{
  display: flex;
  direction: ltr;
  align-items: center;
@@ -155,7 +155,7 @@ input:checked+.slider .ball .moon-icon {
     display: none;
 }
 
-.header__img__title_conteaner{
+.header__img__title_container{
     display: none;
 }
 
@@ -190,7 +190,7 @@ input:checked+.slider .ball .moon-icon {
     justify-content: center;
 }
 
-.choase__who__title_conteaner{
+.choase__who__title_container{
     display: flex;
     align-items: center;
 }
@@ -236,7 +236,7 @@ input:checked+.slider .ball .moon-icon {
     background-color: var(--hover-color);
 }
 
-.admin_conteaner{
+.admin_container{
     justify-content: center;
     width: 240px;
     height: 310px;

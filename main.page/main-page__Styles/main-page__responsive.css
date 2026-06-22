@@ -9,6 +9,9 @@
     .nav-items{
         width: 45rem;
     }
+    .theme-switch-wrapper{
+      transform: scale(0.8);
+    }
     .header-content{
        flex-direction: column-reverse;
     }
