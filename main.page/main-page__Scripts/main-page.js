@@ -6,6 +6,17 @@ const hamburgerMenu = document.querySelector(".hamburger-menu");
 const headerImg = document.querySelector(".header-content_image-img");
 const items = document.querySelectorAll('.faq-item');
 const backDrop = document.querySelector(".backDrop");
+const faqBtn = document.querySelector("#faq-btn");
+const contactBtn = document.querySelector("#contact-btn");
+const aboutBtn = document.querySelector("#about-btn");
+const mobileFaqBtn = document.querySelector("#mobile-faqBtn");
+const mobileContactBtn = document.querySelector("#mobile-contactBtn");
+const mobileAboutBtn = document.querySelector("#mobile-aboutBtn");
+
+
+
+
+
 
 
 function updateThemeImage(theme) {
@@ -62,3 +73,70 @@ items.forEach((item) => {
         }
     });
 });
+
+
+faqBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+    
+    document.getElementById("faq-section").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+contactBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+
+    document.getElementById("footer").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+})
+
+aboutBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+
+    document.getElementById("footer").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+})
+
+mobileFaqBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+
+    menuToggle.classList.remove('open');
+    hamburgerMenu.classList.remove('hamburger-menu--active');
+    backDrop.classList.remove("backDrop--show");
+
+    document.getElementById("faq-section").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+})
+
+mobileContactBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+
+    menuToggle.classList.remove('open');
+    hamburgerMenu.classList.remove('hamburger-menu--active');
+    backDrop.classList.remove("backDrop--show");
+
+    document.getElementById("footer").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+})
+
+mobileAboutBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+
+    menuToggle.classList.remove('open');
+    hamburgerMenu.classList.remove('hamburger-menu--active');
+    backDrop.classList.remove("backDrop--show");
+
+    document.getElementById("footer").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+})

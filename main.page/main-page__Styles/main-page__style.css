@@ -38,6 +38,9 @@
     --footer-svg:#FFFFFF;
 }
 
+html{
+  scroll-behavior: smooth;
+}
 
 body {
     font-family: 'VazirMatn', sans-serif;

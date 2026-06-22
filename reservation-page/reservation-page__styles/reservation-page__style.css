@@ -508,6 +508,7 @@ Fliter & Search Box
 .searchBox-input {
     width: 100%;
     outline: none;
+    color: var(--text-primary);
 }
 
 .searchBox-input::placeholder {
