@@ -415,8 +415,13 @@ input:checked+.slider .ball .moon-icon {
         opacity var(--transition),
         transform var(--transition);
     flex-shrink: 0;
+     cursor: pointer;
+    z-index: 5;
 }
 
+.input-eye:focus {
+    outline: none;
+}
 .input-eye:hover {
     opacity: .8;
     transform: scale(1.12);
@@ -426,8 +431,6 @@ input:checked+.slider .ball .moon-icon {
     background-image: url('../icons/eye-slash.svg');
     opacity: .7;
 }
-
-
 
 /* Error Message */
 .form-error {

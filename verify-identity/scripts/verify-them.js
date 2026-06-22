@@ -1,308 +1,486 @@
 // ========================================
-// Theme & Form Manager - LibSeat Verify Identity
+// LibSeat Verify Identity Manager
 // ========================================
 
 const VerifyIdentityManager = (() => {
+
     // ==================== DOM Elements ====================
+
     const toggleSwitch = document.querySelector('#checkbox');
     const bannerImage = document.querySelector('.banner__img img');
+
     const passwordToggles = document.querySelectorAll('.input-eye');
-    const verificationInputs = document.querySelectorAll('.verification-code__input');
-    
+
+    const verificationInputs = document.querySelectorAll(
+        '.verification-code__input'
+    );
+
+    const resendBtn = document.getElementById('resendBtn');
+    const timerElement = document.getElementById('timer');
+
     // ==================== Constants ====================
+
     const THEME_KEY = 'libseat-theme';
     const DARK_THEME = 'dark';
     const LIGHT_THEME = 'light';
-    
-    // Image paths
+
     const THEME_IMAGES = {
         light: './Images/verify-identity.jpg',
         dark: './Images/verify-identity-dark.jpg'
     };
 
-    // ==================== Theme Management ====================
-    
-    /**
-     * تغییر عکس بنر بر اساس تم
-     */
+    // ==================== Theme ====================
+
     function updateBannerImage(theme) {
+
         if (!bannerImage) return;
-        
-        const imagePath = THEME_IMAGES[theme] || THEME_IMAGES.light;
-        bannerImage.src = imagePath;
+
+        bannerImage.src =
+            THEME_IMAGES[theme] ||
+            THEME_IMAGES.light;
     }
 
-    /**
-     * اعمال تم به صفحه
-     */
     function applyTheme(theme) {
+
         const isDark = theme === DARK_THEME;
-        
-        // تغییر کلاس body
-        document.body.classList.toggle('dark-theme', isDark);
-        
-        // تنظیم وضعیت چک‌باکس
+
+        document.body.classList.toggle(
+            'dark-theme',
+            isDark
+        );
+
         if (toggleSwitch) {
             toggleSwitch.checked = isDark;
         }
-        
-        // تغییر عکس بنر
+
         updateBannerImage(theme);
     }
 
-    /**
-     * ذخیره تم در localStorage
-     */
     function saveTheme(theme) {
-        try {
-            localStorage.setItem(THEME_KEY, theme);
-        } catch (error) {
-            console.warn('Unable to save theme preference:', error);
-        }
+        localStorage.setItem(
+            THEME_KEY,
+            theme
+        );
     }
 
-    /**
-     * دریافت تم ذخیره شده
-     */
     function getSavedTheme() {
-        try {
-            return localStorage.getItem(THEME_KEY);
-        } catch (error) {
-            console.warn('Unable to load theme preference:', error);
-            return null;
-        }
+        return localStorage.getItem(
+            THEME_KEY
+        );
     }
 
-    /**
-     * دریافت تم پیش‌فرض سیستم
-     */
     function getSystemTheme() {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return DARK_THEME;
-        }
-        return LIGHT_THEME;
+
+        return window.matchMedia(
+            '(prefers-color-scheme: dark)'
+        ).matches
+            ? DARK_THEME
+            : LIGHT_THEME;
     }
 
-    /**
-     * تغییر تم هنگام کلیک روی دکمه
-     */
     function switchTheme(e) {
-        const theme = e.target.checked ? DARK_THEME : LIGHT_THEME;
+
+        const theme = e.target.checked
+            ? DARK_THEME
+            : LIGHT_THEME;
+
         applyTheme(theme);
         saveTheme(theme);
     }
 
-    /**
-     * همگام‌سازی تم بین تب‌های مختلف
-     */
     function syncThemeAcrossTabs(e) {
-        if (e.key === THEME_KEY && e.newValue) {
+
+        if (
+            e.key === THEME_KEY &&
+            e.newValue
+        ) {
             applyTheme(e.newValue);
         }
     }
 
-    /**
-     * پاسخ به تغییرات تم سیستم
-     */
     function handleSystemThemeChange(e) {
+
         if (!getSavedTheme()) {
-            const theme = e.matches ? DARK_THEME : LIGHT_THEME;
-            applyTheme(theme);
+
+            applyTheme(
+                e.matches
+                    ? DARK_THEME
+                    : LIGHT_THEME
+            );
         }
     }
 
-    // ==================== Password Visibility Toggle ====================
-    
-    /**
-     * تغییر وضعیت نمایش/مخفی کردن پسورد
-     */
+    function initTheme() {
+
+        const savedTheme =
+            getSavedTheme();
+
+        const initialTheme =
+            savedTheme ||
+            getSystemTheme();
+
+        applyTheme(initialTheme);
+
+        if (toggleSwitch) {
+            toggleSwitch.addEventListener(
+                'change',
+                switchTheme
+            );
+        }
+
+        window.addEventListener(
+            'storage',
+            syncThemeAcrossTabs
+        );
+
+        const mediaQuery =
+            window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            );
+
+        if (mediaQuery.addEventListener) {
+
+            mediaQuery.addEventListener(
+                'change',
+                handleSystemThemeChange
+            );
+
+        } else {
+
+            mediaQuery.addListener(
+                handleSystemThemeChange
+            );
+        }
+    }
+
+    // ==================== Password Toggle ====================
+
     function togglePasswordVisibility(button) {
-        const wrapper = button.closest('.form-input-wrapper');
-        const input = wrapper.querySelector('.form-input');
-        
+
+        const wrapper =
+            button.closest(
+                '.form-input-wrapper'
+            );
+
+        const input =
+            wrapper.querySelector(
+                'input'
+            );
+
         if (!input) return;
-        
-        // تغییر type اینپوت
-        const isPassword = input.type === 'password';
-        input.type = isPassword ? 'text' : 'password';
-        
-        // تغییر کلاس دکمه
-        button.classList.toggle('is-visible', isPassword);
-        
-        // تغییر aria-label
+
+        const isPassword =
+            input.type === 'password';
+
+        input.type =
+            isPassword
+                ? 'text'
+                : 'password';
+
+        button.classList.toggle(
+            'is-visible'
+        );
+
         button.setAttribute(
             'aria-label',
-            isPassword ? 'مخفی کردن رمز عبور' : 'نمایش رمز عبور'
+            isPassword
+                ? 'مخفی کردن رمز عبور'
+                : 'نمایش رمز عبور'
         );
     }
 
-    /**
-     * راه‌اندازی دکمه‌های نمایش پسورد
-     */
     function initPasswordToggles() {
-        passwordToggles.forEach(button => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault();
-                togglePasswordVisibility(button);
-            });
-        });
+
+        passwordToggles.forEach(
+            button => {
+
+                button.addEventListener(
+                    'click',
+                    e => {
+
+                        e.preventDefault();
+
+                        togglePasswordVisibility(
+                            button
+                        );
+                    }
+                );
+            }
+        );
     }
 
-    // ==================== OTP Input Handling ====================
-    
-    /**
-     * مدیریت ورودی اعداد در کد تایید
-     */
+    // ==================== OTP ====================
+
     function handleOTPInput(e) {
+
         const input = e.target;
-        const value = input.value;
-        
-        // فقط اعداد مجاز هستند
-        if (!/^\d*$/.test(value)) {
-            input.value = value.replace(/\D/g, '');
-            return;
-        }
-        
-        // اگر عدد وارد شد، به اینپوت بعدی برو
-        if (value.length === 1) {
-            input.classList.add('filled');
-            const nextInput = input.closest('.verification-code').querySelector(
-                `[data-index="${parseInt(input.dataset.index) + 1}"]`
+
+        input.value =
+            input.value.replace(
+                /\D/g,
+                ''
             );
+
+        if (input.value.length === 1) {
+
+            input.classList.add(
+                'filled'
+            );
+
+            const nextInput =
+                document.querySelector(
+                    `[data-index="${
+                        Number(
+                            input.dataset.index
+                        ) + 1
+                    }"]`
+                );
+
             if (nextInput) {
                 nextInput.focus();
             }
         }
     }
 
-    /**
-     * مدیریت کلید Backspace در کد تایید
-     */
     function handleOTPKeydown(e) {
+
         const input = e.target;
-        
-        if (e.key === 'Backspace' && !input.value) {
-            // اگر اینپوت خالی بود، به اینپوت قبلی برو
-            const prevInput = input.closest('.verification-code').querySelector(
-                `[data-index="${parseInt(input.dataset.index) - 1}"]`
-            );
+
+        if (
+            e.key === 'Backspace' &&
+            !input.value
+        ) {
+
+            const prevInput =
+                document.querySelector(
+                    `[data-index="${
+                        Number(
+                            input.dataset.index
+                        ) - 1
+                    }"]`
+                );
+
             if (prevInput) {
+
                 prevInput.focus();
+
                 prevInput.value = '';
-                prevInput.classList.remove('filled');
+
+                prevInput.classList.remove(
+                    'filled'
+                );
             }
-        } else if (e.key === 'Backspace' && input.value) {
-            // اگر مقدار داشت، کلاس filled رو حذف کن
-            input.classList.remove('filled');
+        }
+
+        if (
+            e.key === 'Backspace' &&
+            input.value
+        ) {
+            input.classList.remove(
+                'filled'
+            );
         }
     }
 
-    /**
-     * مدیریت Paste در کد تایید
-     */
     function handleOTPPaste(e) {
+
         e.preventDefault();
-        const pastedData = e.clipboardData.getData('text');
-        const digits = pastedData.replace(/\D/g, '').split('').slice(0, 6);
-        
-        verificationInputs.forEach((input, index) => {
-            if (digits[index]) {
-                input.value = digits[index];
-                input.classList.add('filled');
+
+        const pastedData =
+            e.clipboardData.getData(
+                'text'
+            );
+
+        const digits =
+            pastedData
+                .replace(/\D/g, '')
+                .slice(0, 6)
+                .split('');
+
+        verificationInputs.forEach(
+            (input, index) => {
+
+                input.value =
+                    digits[index] || '';
+
+                if (digits[index]) {
+
+                    input.classList.add(
+                        'filled'
+                    );
+
+                } else {
+
+                    input.classList.remove(
+                        'filled'
+                    );
+                }
             }
-        });
-        
-        // فوکوس به آخرین اینپوت پر شده
-        const lastFilledIndex = Math.min(digits.length - 1, 5);
-        verificationInputs[lastFilledIndex]?.focus();
+        );
+
+        if (digits.length) {
+
+            verificationInputs[
+                digits.length - 1
+            ].focus();
+        }
     }
 
-    /**
-     * راه‌اندازی اینپوت‌های کد تایید
-     */
     function initOTPInputs() {
-        verificationInputs.forEach(input => {
-            input.addEventListener('input', handleOTPInput);
-            input.addEventListener('keydown', handleOTPKeydown);
-            input.addEventListener('paste', handleOTPPaste);
-            
-            // فوکوس روی اولین اینپوت خالی
-            input.addEventListener('click', () => {
-                if (!input.value) {
-                    const firstEmpty = Array.from(verificationInputs).find(inp => !inp.value);
-                    if (firstEmpty && firstEmpty !== input) {
-                        firstEmpty.focus();
-                    }
-                }
-            });
-        });
-        
-        // فوکوس اولیه روی اولین اینپوت
-        if (verificationInputs[0]) {
+
+        verificationInputs.forEach(
+            input => {
+
+                input.addEventListener(
+                    'input',
+                    handleOTPInput
+                );
+
+                input.addEventListener(
+                    'keydown',
+                    handleOTPKeydown
+                );
+
+                input.addEventListener(
+                    'paste',
+                    handleOTPPaste
+                );
+            }
+        );
+
+        if (
+            verificationInputs.length
+        ) {
             verificationInputs[0].focus();
         }
     }
 
-    // ==================== Initialization ====================
-    
-    /**
-     * راه‌اندازی مدیریت تم
-     */
-    function initTheme() {
-        if (!toggleSwitch) {
-            console.warn('Theme toggle switch not found');
+    // ==================== Resend Timer ====================
+
+    let countdownInterval;
+    let countdownSeconds = 56;
+
+    function formatTime(seconds) {
+
+        const min = Math.floor(
+            seconds / 60
+        );
+
+        const sec =
+            seconds % 60;
+
+        return `(${min}:${sec
+            .toString()
+            .padStart(2, '0')})`;
+    }
+
+    function startCountdown() {
+
+        if (
+            !resendBtn ||
+            !timerElement
+        )
             return;
-        }
 
-        // دریافت تم (ذخیره شده یا پیش‌فرض سیستم)
-        const savedTheme = getSavedTheme();
-        const initialTheme = savedTheme || getSystemTheme();
-        
-        // اعمال تم اولیه
-        applyTheme(initialTheme);
+        clearInterval(
+            countdownInterval
+        );
 
-        // افزودن event listener به دکمه تغییر تم
-        toggleSwitch.addEventListener('change', switchTheme);
+        resendBtn.disabled = true;
 
-        // همگام‌سازی بین تب‌ها
-        window.addEventListener('storage', syncThemeAcrossTabs);
+        countdownSeconds = 56;
 
-        // گوش دادن به تغییرات تم سیستم
-        if (window.matchMedia) {
-            const systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
-            
-            if (systemThemeQuery.addListener) {
-                systemThemeQuery.addListener(handleSystemThemeChange);
-            } else {
-                systemThemeQuery.addEventListener('change', handleSystemThemeChange);
-            }
-        }
+        timerElement.textContent =
+            formatTime(
+                countdownSeconds
+            );
 
-        console.log('✅ Theme Manager initialized');
+        countdownInterval =
+            setInterval(() => {
+
+                countdownSeconds--;
+
+                timerElement.textContent =
+                    formatTime(
+                        countdownSeconds
+                    );
+
+                if (
+                    countdownSeconds <= 0
+                ) {
+
+                    clearInterval(
+                        countdownInterval
+                    );
+
+                    resendBtn.disabled = false;
+
+                    timerElement.textContent =
+                        '';
+                }
+
+            }, 1000);
     }
 
-    /**
-     * راه‌اندازی اولیه کامل
-     */
+    function handleResendCode() {
+
+        console.log(
+            'OTP resent'
+        );
+
+        // TODO:
+        // فراخوانی API ارسال مجدد کد
+
+        startCountdown();
+    }
+
+    function initResendTimer() {
+
+        if (
+            !resendBtn ||
+            !timerElement
+        )
+            return;
+
+        resendBtn.addEventListener(
+            'click',
+            handleResendCode
+        );
+
+        startCountdown();
+    }
+
+    // ==================== Init ====================
+
     function init() {
+
         initTheme();
+
         initPasswordToggles();
+
         initOTPInputs();
-        
-        console.log('✅ Verify Identity Manager initialized');
+
+        initResendTimer();
+
+        console.log(
+            '✅ Verify Identity Manager initialized'
+        );
     }
 
-    // ==================== Public API ====================
     return {
         init,
-        applyTheme,
-        getCurrentTheme: () => document.body.classList.contains('dark-theme') ? DARK_THEME : LIGHT_THEME
+        applyTheme
     };
+
 })();
 
 // ========================================
-// Initialize on DOM Ready
+// DOM Ready
 // ========================================
-document.addEventListener('DOMContentLoaded', () => {
-    VerifyIdentityManager.init();
-});
+
+document.addEventListener(
+    'DOMContentLoaded',
+    () => {
+        VerifyIdentityManager.init();
+    }
+);
