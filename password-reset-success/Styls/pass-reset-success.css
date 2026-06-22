@@ -310,10 +310,9 @@ input:checked+.slider .ball .moon-icon {
 
 /* Responsive */
 @media(max-width: 970px) {
-    html {
+    html{
         font-size: 7px;
     }
-
     .top-bar {
         justify-content: space-between;
         flex-direction: row-reverse;
@@ -321,7 +320,7 @@ input:checked+.slider .ball .moon-icon {
     }
 
     .brand__name {
-        font-size: 3rem;
+        font-size: 2.9rem;
         font-weight: 500;
     }
 
@@ -331,32 +330,12 @@ input:checked+.slider .ball .moon-icon {
         min-height: 4.1rem;
     }
 
-    .theme-switch {
-        height: 3.7rem;
-        width: 7rem;
-    }
-
-    .ball {
-        height: 3.2rem;
-        width: 3.2rem;
-    }
-
-    .sun-icon,
-    .moon-icon {
-        width: 3rem;
-        height: 3rem;
-    }
-
-    input:checked+.slider .ball {
-        transform: translateX(3.2rem);
-    }
-
 }
 
 
 @media (max-width: 480px) {
-    .brand {
-        gap: 1rem;
+     .brand {
+        gap: var(--spacing-xs);
         min-height: auto;
     }
 
