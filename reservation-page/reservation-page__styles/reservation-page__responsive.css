@@ -5,16 +5,17 @@
     }
 }
 
-@media (max-width: 1400px){
-    .filterSearch-title{
+@media (max-width: 1400px) {
+    .filterSearch-title {
         font-size: 1.8rem;
     }
-    .fliterStatus-btns--desktop{
+
+    .fliterStatus-btns--desktop {
         font-size: 1.4rem;
         margin-left: 5rem;
     }
 
-    .fliterTime-btns--desktop{
+    .fliterTime-btns--desktop {
         font-size: 1.4rem;
     }
 }
@@ -23,21 +24,26 @@
     .nav-items {
         width: 45rem;
     }
-    .footerCols{
-        width: calc(100% - 42rem);
-        gap: clamp(1rem,2vw,5rem);
-        
-      }
 
-    .Login-btn{
+    .nav-item {
+        font-size: 1.5rem;
+    }
+
+    .footerCols {
+        width: calc(100% - 42rem);
+        gap: clamp(1rem, 2vw, 5rem);
+
+    }
+
+    .Login-btn {
         padding: 0.3rem 2rem;
     }
 
-    .theme-switch-wrapper{
+    .theme-switch-wrapper {
         transform: scale(0.8);
     }
 
-    .page-title{
+    .page-title {
         font-size: 1.4rem;
     }
 }
@@ -48,7 +54,8 @@
     .nav-items {
         width: 40rem;
     }
-    .nav-item{
+
+    .nav-item {
         font-size: 1.4rem;
     }
 }
@@ -69,11 +76,29 @@
         display: none;
     }
 
+    .nav-logo {
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+
+    .nav-logo__text {
+        margin-top: 0;
+        margin-left: 0.7rem;
+    }
+
+    .nav-logo__text-title {
+        font-size: 1.9rem;
+    }
+
+    .nav-logo__text-content {
+        display: none;
+    }
+
     .Login-btn {
         display: none;
     }
 
-    .page-title{
+    .page-title {
         text-align: center;
     }
 
@@ -122,245 +147,174 @@
   ============================================================ */
 
 
-  .footer-newsletter__text h3 {
-   font-size: 2.2rem;
-  }
+    .footer-newsletter__text h3 {
+        font-size: 2.2rem;
+    }
 
-  .footer-newsletter__form {
-    padding: 0.5rem 0.7rem;
-  }
+    .footer-newsletter__form {
+        padding: 0.5rem 0.7rem;
+    }
 
-  .footerCols{
-    width: 100%;
-    justify-content: center;
-    gap: 0;
-  }
+    .footerCols {
+        width: 100%;
+        justify-content: center;
+        gap: 0;
+    }
 
-  .footer-col--about {
-    min-width: 80%;
-    text-align: center;
-    margin-right: auto;
-    margin-left: auto;
-   }
-  
-  .footer-col--about h2 {
-    font-size: 1.8rem;
-  }
+    .footer-col--about {
+        min-width: 80%;
+        text-align: center;
+        margin-right: auto;
+        margin-left: auto;
+    }
 
-  .footer-col__title {
-    font-size: 1.8rem;
-  }
+    .footer-col--about h2 {
+        font-size: 1.8rem;
+    }
 
-   
+    .footer-col__title {
+        font-size: 1.8rem;
+    }
+
+
 }
 
 @media (max-width: 835px) {
-     /* ============================================================
+    /* ============================================================
     Footer
   ============================================================ */
 
-  .site-footer {
-   
-  }
+    .site-footer {}
 
-  /* ============================================================
+    /* ============================================================
      NEWSLETTER SECTION
   ============================================================ */
-  .footer-newsletter {
-  
-  }
+    .footer-newsletter {}
 
-  .footer-newsletter__inner {
-   justify-content: center;
-  }
+    .footer-newsletter__inner {
+        justify-content: center;
+    }
 
-  .footer-newsletter__text{
-    width: 100%;
-    text-align: center;
-  }
-  .footer-newsletter__text h3 {
-  }
+    .footer-newsletter__text {
+        width: 100%;
+        text-align: center;
+    }
 
-  .footer-newsletter__text p {
-    
-  }
+    .footer-newsletter__text h3 {}
 
-  .footer-newsletter__form {
-    width: 100%;
-    justify-content: space-between;
-  }
+    .footer-newsletter__text p {}
 
-  .footer-newsletter__input {
-   
-  }
+    .footer-newsletter__form {
+        width: 100%;
+        justify-content: space-between;
+    }
 
-  .footer-newsletter__input::placeholder {
-  }
+    .footer-newsletter__input {}
 
-  .footer-newsletter__input:focus {
-  }
+    .footer-newsletter__input::placeholder {}
 
-  .footer-newsletter__btn {
-   
-  }
+    .footer-newsletter__input:focus {}
 
-  .footer-newsletter__btn:hover {
-  }
+    .footer-newsletter__btn {}
 
-  .footer-newsletter__btn svg {
-  }
+    .footer-newsletter__btn:hover {}
 
-  /* ============================================================
+    .footer-newsletter__btn svg {}
+
+    /* ============================================================
      MAIN FOOTER COLUMNS
   ============================================================ */
-  .footer-main {
-  }
+    .footer-main {}
 
-  .footer-main__inner {
-   
-  }
+    .footer-main__inner {}
 
-  /* ---- About Column (right, widest) ---- */
-  .footer-col--about {
-   
-  }
+    /* ---- About Column (right, widest) ---- */
+    .footer-col--about {}
 
-  .footer-col--about h2 {
-    font-size: 2.2rem;
-  }
+    .footer-col--about h2 {
+        font-size: 2.2rem;
+    }
 
-  .footer-col--about p {
-    
-  }
+    .footer-col--about p {}
 
-  .footerCols{
+    .footerCols {}
 
-  }
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 25rem;
+    }
 
-  .footer-col{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 25rem;
-  }
+    /* ---- Quick Links Column ---- */
+    .footer-col--links {}
 
-  /* ---- Quick Links Column ---- */
-  .footer-col--links {
-  }
+    .footer-col__title {}
 
-  .footer-col__title {
-  }
+    .footer-col__title::after {}
 
-  .footer-col__title::after {
-   
-  }
+    .footer-col__links-list {}
 
-  .footer-col__links-list {
-    
-  }
+    .footer-col__links-list li a {}
 
-  .footer-col__links-list li a {
-   
-  }
+    .footer-col__links-list li a::before {}
 
-  .footer-col__links-list li a::before {
-    
-  }
+    .footer-col__links-list li a:hover {}
 
-  .footer-col__links-list li a:hover {
-   
-  }
+    /* ---- Contact Column ---- */
+    .footer-col--contact {}
 
-  /* ---- Contact Column ---- */
-  .footer-col--contact {
-  }
+    .footer-contact-list {}
 
-  .footer-contact-list {
-   
-  }
+    .footer-contact-list li {}
 
-  .footer-contact-list li {
-   
-  }
+    .footer-contact-list li .contact-icon {}
 
-  .footer-contact-list li .contact-icon {
-    
-  }
-
-  /* ============================================================
+    /* ============================================================
      BOTTOM BAR
   ============================================================ */
-  .footer-bottom {
-   
-  }
+    .footer-bottom {}
 
-  .footer-bottom__inner {
-   
-  }
+    .footer-bottom__inner {}
 
-  /* Logos */
-  .footer-bottom__logos {
-   
-  }
+    /* Logos */
+    .footer-bottom__logos {}
 
-  .footer-logo-badge {
-    width: 4rem;
-    height: 4rem;
-  }
+    .footer-logo-badge {
+        width: 4rem;
+        height: 4rem;
+    }
 
-  /* App Download */
-  .footer-bottom__apps {
-   
-  }
+    /* App Download */
+    .footer-bottom__apps {}
 
-  .footer-bottom__apps-label {
-    
-  }
+    .footer-bottom__apps-label {}
 
-  .footer-bottom__app-buttons {
-    
-  }
+    .footer-bottom__app-buttons {}
 
-  .app-btn {
-    
-  }
+    .app-btn {}
 
-  .app-btn:hover {
-   
-  }
+    .app-btn:hover {}
 
-  .app-btn svg {
-  }
+    .app-btn svg {}
 
-  /* Social + Copyright */
-  .footer-bottom__right {
-   
-  }
+    /* Social + Copyright */
+    .footer-bottom__right {}
 
-  .footer-social {
-   
-  }
+    .footer-social {}
 
-  .footer-social__label {
-   
-  }
+    .footer-social__label {}
 
-  .footer-social__links {
-   
-  }
+    .footer-social__links {}
 
-  .social-link {
-   width: 3.5rem;
-   height: 3.5rem;
-  }
+    .social-link {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
 
-  .social-link:hover {
-    
-  }
+    .social-link:hover {}
 
-  .footer-copyright {
-  
-  }
+    .footer-copyright {}
 }
 
 
@@ -407,60 +361,62 @@
 
     .footer-newsletter {
         padding: 20px 20px;
-      }
-      .footer-newsletter__inner {
+    }
+
+    .footer-newsletter__inner {
         flex-direction: column;
         align-items: flex-start;
-      }
+    }
 
-      .footer-newsletter__form {
+    .footer-newsletter__form {
         width: 100%;
-      }
+    }
 
-      .footer-newsletter__input {
+    .footer-newsletter__input {
         width: 100%;
         flex: 1;
-      }
+    }
 
-      .footer-main {
+    .footer-main {
         padding: 32px 20px;
-      }
+    }
 
-      .footer-main__inner {
+    .footer-main__inner {
         flex-direction: column;
         gap: 32px;
-      }
+    }
 
-      .footerCols{
+    .footerCols {
         margin-top: 4rem;
-      }
+    }
 
-      .footer-col--about {
+    .footer-col--about {
         max-height: 8rem;
-      }
+    }
 
-      .footer-bottom {
+    .footer-bottom {
         padding: 20px;
-      }
+    }
 
-      .footer-bottom__inner {
+    .footer-bottom__inner {
         flex-direction: column-reverse;
         align-items: center;
         text-align: center;
-      }
+    }
 
-      .footer-bottom__right {
+    .footer-bottom__right {
         align-items: center;
-      }
+    }
 
 
 }
 
 @media (max-width: 625px) {
-    .state-cards{
+    .state-cards {
         flex-direction: column;
     }
-    .state-card{
+
+    .state-card {
         width: 80%;
         justify-content: space-between;
     }
@@ -470,25 +426,29 @@
     .seatsWrapper {
         justify-content: space-between;
     }
-    .seatsGuides{
+
+    .seatsGuides {
         gap: 1.5rem;
     }
-    .seatsGuide{
+
+    .seatsGuide {
         font-size: 1.2rem;
     }
-    .seatsGuide::before{
+
+    .seatsGuide::before {
         width: 0.5rem;
         height: 0.5rem;
     }
-    .footer-col--about h2{
+
+    .footer-col--about h2 {
         font-size: 2rem;
     }
 
-    .footer-col--about p{
+    .footer-col--about p {
         font-size: 1.2rem;
     }
 
-    .footer-col__title{
+    .footer-col__title {
         font-size: 1.6rem;
     }
 
@@ -501,7 +461,8 @@
         padding: 0.5rem 0.5rem;
         font-size: 1.2rem;
     }
-    .seatsGuides{
+
+    .seatsGuides {
         gap: 1rem;
     }
 }
