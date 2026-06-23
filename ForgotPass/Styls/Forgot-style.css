@@ -115,7 +115,7 @@ body {
     align-items: center;
     line-height: 2.5;
     font-weight: 700;
-    color: #3B3735;
+    color: var(--color-text);
     letter-spacing: 0%;
     transition: color var(--transition);
 }
