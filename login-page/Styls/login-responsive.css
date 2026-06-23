@@ -7,51 +7,49 @@
 
     .container {
         margin: 2rem auto;
-        flex-direction: row;
         justify-content: center;
-        gap: 1rem;
+        gap: 3rem;
         flex-wrap: wrap;
-        align-items: center;
     }
 
     .top-bar {
         justify-content: space-between;
         flex-direction: row-reverse;
-         width: 425.6px;
-        max-width: 780px;
+        padding-inline: 2rem;
     }
 
-    .login-banner {
-        display: contents;
-        width: 100%;
+    .login-main{
+        justify-content: center;
+    }
+
+    .brand__name {
+        font-size: 2.8rem;
+    }
+
+    .brand__logo {
+        display: inline-flex;
+        max-width: 4.5rem;
+        min-height: 4.5rem;
     }
 
     .login-banner__img {
         display: none;
     }
 
-    .login-banner__img img {
-        display: none;
-    }
-
-    .login-banner-info {
-        display: none;
-    }
-
-    .theme-switch-wrapper{
+    .theme-switch-wrapper {
         align-items: center;
     }
 
     .login-right {
-        display: contents;
-        width: 100%;
-        max-width: 780px;
+        max-width: 70rem;
         justify-content: center;
+        padding: 3rem 3.5rem;
     }
 
-    .login-card{
-        width: 100%;
-        max-width: 780px;
+    .login-card {
+        padding: 0 3.5rem;
+        max-width: 53rem;
+        gap: 1rem;
     }
 
 
@@ -66,9 +64,10 @@
 
     .container {
         flex-direction: column;
-        width: 92%;
-        margin: 2rem auto;
+        width: 99%;
+        margin: 6rem auto;
         flex-wrap: wrap;
+        gap: 10rem;
     }
 
     .top-bar {
@@ -100,6 +99,11 @@
         justify-content: center;
     }
 
+    .login-form__options {
+        margin-top: 2.3rem;
+        margin-bottom: 1.5rem;
+    }
+
     .login-banner-info,
     .login-banner__info-icon,
     .login-hero__info-title,
@@ -107,7 +111,7 @@
         display: none;
     }
 
-    .btn-login--icon{
+    .btn-login--icon {
         width: 4.5rem;
         height: 4.5rem;
     }
