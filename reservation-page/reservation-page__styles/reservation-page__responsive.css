@@ -422,7 +422,19 @@
     }
 }
 
+@media (max-width:614px){
+    .nav-logo__img{
+        width: 3rem;
+    }
+    .nav-logo__text-title {
+        font-size: 1.7rem;
+    }
+}
+
 @media (max-width: 540px) {
+    .state-card{
+        width: 100%;
+    }
     .seatsWrapper {
         justify-content: space-between;
     }
@@ -466,3 +478,13 @@
         gap: 1rem;
     }
 }
+@media (max-width: 400px) {
+    .footerCols{
+      margin-top: 6rem;
+    }
+  }
+  @media (max-width: 362px) {
+    .footerCols{
+      margin-top: 7rem;
+    }
+  }
