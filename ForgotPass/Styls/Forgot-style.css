@@ -338,7 +338,6 @@ input:checked+.slider .ball .moon-icon {
 
 .form-input:focus {
     border-width: 1px;
-    background: var(--color-input-focus);
     border-color: var(--color-primary);
     box-shadow: 0 0 0 1px var(--color-primary-light);
 }
