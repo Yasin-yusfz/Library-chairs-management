@@ -170,8 +170,8 @@ input:checked+.slider .ball .moon-icon {
 
 .main{
     display: flex;
-    margin-right: 190px;
     align-items: center;
+    justify-content: center;
     margin-top: 60px;
 }
 
@@ -179,8 +179,8 @@ input:checked+.slider .ball .moon-icon {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-right: 40px;
-    position: absolute;
+    flex-basis: 786px;
+    flex-shrink: 1;
 }
 
 .choase-who_title{
@@ -219,6 +219,7 @@ input:checked+.slider .ball .moon-icon {
     align-items: center;
     justify-content: center;
     margin-bottom: 100px;
+    min-width: 100%;
 
 }
 
@@ -227,7 +228,8 @@ input:checked+.slider .ball .moon-icon {
     justify-content: center;
     margin-left: 10px;
     background-color: var(--student-and-admin-bg-color);
-    width: 338px;
+    flex-basis: 338px;
+    flex-shrink: 1;
     height: 316px;
     padding: 20px;
     border: 3px solid #2563EB;
@@ -264,7 +266,7 @@ input:checked+.slider .ball .moon-icon {
 
 .admin_text{
     font-size: 20px;
-    line-height: 36px;
+    line-height: 28px;
     color: var(--text-color-dark);
     font-style: normal;
     text-align: center;
@@ -275,7 +277,8 @@ input:checked+.slider .ball .moon-icon {
     display: flex;
     margin-right: 10px;
     background-color: var(--student-and-admin-bg-color);
-    width: 338px;
+    flex-basis: 338px;
+    flex-shrink: 1;
     height: 316px;
     padding: 20px;
     border: 3px solid #2563EB;
@@ -316,20 +319,16 @@ input:checked+.slider .ball .moon-icon {
 
 .student_text{
     font-size: 20px;
-    line-height: 36px;
+    line-height: 28px;
     color: var(--text-color-dark);
     font-style: normal;
     text-align: center;
 }
 
 .img{
-    position: relative;
-    width: 670px;
-    height: 596px;
+    flex-basis: 670px;
     background-color: var(--primary-bg-color);
-    z-index: -1;
-    right: 644px;
-    bottom: 20px;
+    flex-shrink: 1;
 }
 
 .img__img{
