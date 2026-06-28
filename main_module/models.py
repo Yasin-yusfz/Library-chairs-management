@@ -30,7 +30,7 @@ class Row(models.Model):
 
 
 class Seat(models.Model):
-    number = models.CharField(max_length=3,verbose_name='شماره صندلی', unique=True)
+    number = models.IntegerField(verbose_name='شماره صندلی')
     row = models.ForeignKey(Row , on_delete=models.CASCADE , related_name='row' , verbose_name='ردیف')
     is_active = models.BooleanField(verbose_name='در دسترس میباشد/نمیباشد')
 

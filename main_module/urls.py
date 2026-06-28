@@ -3,4 +3,5 @@ from . import views
 
 urlpatterns =[
     path('',views.index,name='index'),
+    path('reservation-page/',views.reservation_page,name='reservation_page'),
 ]

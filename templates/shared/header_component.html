@@ -15,7 +15,7 @@
                 </div>
             </a>
             <div class="nav-items">
-                <a href="../reservation-page/reservation-page.html" class="nav-item">مشاهده و رزرو صندلی ها</a>
+                <a href="{% url 'reservation_page' %}" class="nav-item">مشاهده و رزرو صندلی ها</a>
                 <a href="{% url 'index' %}" class="nav-item" id="faq-btn">سوالات متداول</a>
                 <a href="{% url 'index' %}" class="nav-item" id="contact-btn">تماس با ما</a>
                 <a href="{% url 'index' %}" class="nav-item" id="about-btn">درباره ما</a>
@@ -54,7 +54,7 @@
             </div>
         </nav>
         <div class="hamburger-menu">
-            <a href="../reservation-page/reservation-page.html" class="hamburger-menu-item">مشاهده و رزرو صندلی ها</a>
+            <a href="{% url 'reservation_page' %}" class="hamburger-menu-item">مشاهده و رزرو صندلی ها</a>
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-faqBtn">سوالات متداول</a>
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-contactBtn">تماس با ما</a>
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-aboutBtn">درباره ما</a>

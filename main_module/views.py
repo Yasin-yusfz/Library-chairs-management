@@ -9,3 +9,7 @@ def site_header_component(request):
 
 def site_footer_component(request):
     return render(request, 'shared/footer_component.html' , {})
+
+
+def reservation_page(request):
+    return render(request , 'main_module/reservation-page.html',{})
