@@ -347,7 +347,7 @@
         align-items: center;
         flex: 1;
         gap: 1.5rem;
-        justify-content: space-between;
+        justify-content: start;
         /* در دسکتاپ فضا رو پر میکنه */
     }
 

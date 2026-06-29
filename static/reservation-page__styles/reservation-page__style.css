@@ -793,13 +793,15 @@ Fliter & Search Box
     align-items: center;
     flex: 1;
     gap: 0;
-    justify-content: space-between; /* در دسکتاپ فضا رو پر میکنه */
+    justify-content: left; /* در دسکتاپ فضا رو پر میکنه */
+    margin-right: 10px;
 }
 
 .seat {
+    margin-right: 70px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: left;
     min-width: 3.5rem;
     padding: 0.5rem 1rem;
     border: 1px solid var(--border-chair);

@@ -31,7 +31,7 @@ class Row(models.Model):
 
 class Seat(models.Model):
     number = models.IntegerField(verbose_name='شماره صندلی')
-    row = models.ForeignKey(Row , on_delete=models.CASCADE , related_name='row' , verbose_name='ردیف')
+    row = models.ForeignKey(Row , on_delete=models.CASCADE , related_name='seats' , verbose_name='ردیف')
     is_active = models.BooleanField(verbose_name='در دسترس میباشد/نمیباشد')
 
     def __str__(self):
@@ -49,27 +49,30 @@ class Seat(models.Model):
 
 
 class Reservation(models.Model):
-    TimeSlots = [
-        ("8-10" , "08:00 - 10:00"),
-        ("10-12", "10:00 - 12:00"),
-        ("12-14", "12:00 - 14:00"),
-        ("14-16", "14:00 - 16:00"),
-        ("16-18", "16:00 - 18:00"),
-        ("18-20", "18:00 - 20:00"),
-        ("20-22", "20:00 - 22:00"),
-    ]
+    TimeSlots = {
+        "8-10" : (8 , 10),
+        "10-12": (10 , 12),
+        "12-14": (12 , 14),
+        "14-16": (14 , 16),
+        "16-18": (16 , 18),
+        "18-20": (18 , 20),
+        "20-22": (20 , 22),
+    }
+    # با این خط کد، کلیدهای دیکشنری را به فرمت استاندارد جنگو تبدیل می‌کنیم:
+    DJANGO_CHOICES = [(key, key) for key in TimeSlots.keys()]
 
     Status = [
         ("A" , "Active"),
+        ("U" , "In Use"),
         ("C" , "Cancelled"),
-        ("D" , "Completed"),
+        ("F" , "Finished"),
     ]
 
 
-    user = models.ForeignKey(User , on_delete=models.CASCADE , verbose_name= 'دانشجو رزرو کننده' , related_name='user')
-    seat = models.ForeignKey(Seat , on_delete=models.CASCADE , verbose_name= 'صندلی رزرو شده' , related_name='seat')
+    user = models.ForeignKey(User , on_delete=models.CASCADE , verbose_name= 'دانشجو رزرو کننده' , related_name='reservations')
+    seat = models.ForeignKey(Seat , on_delete=models.CASCADE , verbose_name= 'صندلی رزرو شده' , related_name='reservations')
     date = models.DateField(verbose_name='تاریخ')
-    timeSlot = models.CharField(choices=TimeSlots , max_length=5 , verbose_name='زمان رزرو')
+    timeSlot = models.CharField(choices=DJANGO_CHOICES , max_length=5 , verbose_name='زمان رزرو')
     created_at = models.DateTimeField(auto_now_add=True,verbose_name='ایجاد شده در')
     status = models.CharField(max_length=1 , choices=Status , verbose_name='وضعیت رزرو')
 

@@ -29,7 +29,7 @@
       <div class="state-cards">
         <div class="state-card">
           <div class="state-card-content">
-            <div class="num">20</div>
+            <div class="num"></div>
             <p class="label">صندلی در حال استفاده</p>
           </div>
           <div class="state-card__svg-wrapper">
@@ -46,7 +46,7 @@
         </div>
         <div class="state-card">
           <div class="state-card-content">
-            <div class="num">30</div>
+            <div class="num"></div>
             <p class="label">صندلی رزرو شده</p>
           </div>
           <div class="state-card__svg-wrapper">
@@ -87,7 +87,7 @@
         </div>
         <div class="state-card">
           <div class="state-card-content">
-            <div class="num">50</div>
+            <div class="num"></div>
             <p class="label">صندلی ازاد</p>
           </div>
           <div class="state-card__svg-wrapper">
@@ -104,7 +104,7 @@
         </div>
         <div class="state-card">
           <div class="state-card-content">
-            <div class="num">100</div>
+            <div class="num">{{ seats.count }}</div>
             <p class="label">تمام صندلی ها</p>
           </div>
           <div class="state-card__svg-wrapper">
@@ -145,10 +145,16 @@
         </div>
         <div class="filterSearch-bottom">
           <div class="fliterStatus-btns--desktop">
-            <button class="fliterStatus-btn fliterStatus-btn--active" id="all">همه</button>
-            <button class="fliterStatus-btn" id="free">آزاد</button>
-            <button class="fliterStatus-btn" id="reserved">رزرو شده</button>
-            <button class="fliterStatus-btn" id="using">در حال استفاده</button>
+{#            <button class="fliterStatus-btn fliterStatus-btn--active" id="all">همه</button>#}
+{#            <button class="fliterStatus-btn" id="free">آزاد</button>#}
+{#            <button class="fliterStatus-btn" id="reserved">رزرو شده</button>#}
+{#            <button class="fliterStatus-btn" id="using">در حال استفاده</button>#}
+              
+                
+              
+              <input type="date" name="date" min="{{ today }}" class="form-control">
+              
+              
           </div>
           <div class="fliterTime-btns--desktop">
             <button class="fliterTime-btn">20-22</button>
@@ -228,167 +234,23 @@
       </div>
       <div class="seatsBox">
         <div class="seatsWrapper">
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">A1</button>
-              <button class="seat seat--using">A2</button>
-              <button class="seat seat--free">A3</button>
-              <button class="seat">A4</button>
-              <button class="seat">A5</button>
-              <button class="seat">A6</button>
-              <button class="seat">A7</button>
-              <button class="seat">A8</button>
-              <button class="seat">A9</button>
-              <button class="seat">A10</button>
-              <button class="seat">A11</button>
-              <button class="seat">A12</button>
-              <button class="seat">A13</button>
-              <button class="seat">A14</button>
-              <button class="seat">A15</button>
-              <button class="seat">A16</button>
-              <button class="seat">A17</button>
-              <button class="seat">A18</button>
-            </div>
-            <p class="rowLabel">A</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">B1</button>
-              <button class="seat seat--using">B2</button>
-              <button class="seat seat--free">B3</button>
-              <button class="seat">B4</button>
-              <button class="seat">B5</button>
-              <button class="seat">B6</button>
-              <button class="seat">B7</button>
-              <button class="seat">B8</button>
-              <button class="seat">B9</button>
-              <button class="seat">B10</button>
-              <button class="seat">B11</button>
-              <button class="seat">B12</button>
-              <button class="seat">B13</button>
-              <button class="seat">B14</button>
-              <button class="seat">B15</button>
-              <button class="seat">B16</button>
-              <button class="seat">B17</button>
-              <button class="seat">B18</button>
-            </div>
-            <p class="rowLabel">B</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">C1</button>
-              <button class="seat seat--using">C2</button>
-              <button class="seat seat--free">C3</button>
-              <button class="seat">C4</button>
-              <button class="seat">C5</button>
-              <button class="seat">C6</button>
-              <button class="seat">C7</button>
-              <button class="seat">C8</button>
-              <button class="seat">C9</button>
-              <button class="seat">C10</button>
-              <button class="seat">C11</button>
-              <button class="seat">C12</button>
-              <button class="seat">C13</button>
-              <button class="seat">C14</button>
-              <button class="seat">C15</button>
-              <button class="seat">C16</button>
-              <button class="seat">C17</button>
-              <button class="seat">C18</button>
-            </div>
-            <p class="rowLabel">C</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">D1</button>
-              <button class="seat seat--using">D2</button>
-              <button class="seat seat--free">D3</button>
-              <button class="seat">D4</button>
-              <button class="seat">D5</button>
-              <button class="seat">D6</button>
-              <button class="seat">D7</button>
-              <button class="seat">D8</button>
-              <button class="seat">D9</button>
-              <button class="seat">D10</button>
-              <button class="seat">D11</button>
-              <button class="seat">D12</button>
-              <button class="seat">D13</button>
-              <button class="seat">D14</button>
-              <button class="seat">D15</button>
-              <button class="seat">D16</button>
-              <button class="seat">D17</button>
-              <button class="seat">D18</button>
-            </div>
-            <p class="rowLabel">D</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">E1</button>
-              <button class="seat seat--using">E2</button>
-              <button class="seat seat--free">E3</button>
-              <button class="seat">E4</button>
-              <button class="seat">E5</button>
-              <button class="seat">E6</button>
-              <button class="seat">E7</button>
-              <button class="seat">E8</button>
-              <button class="seat">E9</button>
-              <button class="seat">E10</button>
-              <button class="seat">E11</button>
-              <button class="seat">E12</button>
-              <button class="seat">E13</button>
-              <button class="seat">E14</button>
-              <button class="seat">E15</button>
-              <button class="seat">E16</button>
-              <button class="seat">E17</button>
-              <button class="seat">E18</button>
-            </div>
-            <p class="rowLabel">E</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">F1</button>
-              <button class="seat seat--using">F2</button>
-              <button class="seat seat--free">F3</button>
-              <button class="seat">F4</button>
-              <button class="seat">F5</button>
-              <button class="seat">F6</button>
-              <button class="seat">F7</button>
-              <button class="seat">F8</button>
-              <button class="seat">F9</button>
-              <button class="seat">F10</button>
-              <button class="seat">F11</button>
-              <button class="seat">F12</button>
-              <button class="seat">F13</button>
-              <button class="seat">F14</button>
-              <button class="seat">F15</button>
-              <button class="seat">F16</button>
-              <button class="seat">F17</button>
-              <button class="seat">F18</button>
-            </div>
-            <p class="rowLabel">F</p>
-          </div>
-          <div class="seatsRow">
-            <div class="seats">
-              <button class="seat seat--reserved">G1</button>
-              <button class="seat seat--using">G2</button>
-              <button class="seat seat--free">G3</button>
-              <button class="seat">G4</button>
-              <button class="seat">G5</button>
-              <button class="seat">G6</button>
-              <button class="seat">G7</button>
-              <button class="seat">G8</button>
-              <button class="seat">G9</button>
-              <button class="seat">G10</button>
-              <button class="seat">G11</button>
-              <button class="seat">G12</button>
-              <button class="seat">G13</button>
-              <button class="seat">G14</button>
-              <button class="seat">G15</button>
-              <button class="seat">G16</button>
-              <button class="seat">G17</button>
-              <button class="seat">G18</button>
-            </div>
-            <p class="rowLabel">G</p>
-          </div>
+            {% for row in rows %}
+            	<div class="seatsRow">
+                    <div class="seats">
+                       {% for seat in row.seats.all %}
+                           {% if seat.is_active %}
+                               <button class="seat seat--free">{{ seat }}</button>
+                           {% endif %} 
+                           {% if not seat.is_active %}
+                           	    <button class="seat">{{ seat }}</button>
+                           {% endif %} 
+                           
+                       {% endfor %}
+                       
+                    </div>
+                    <p class="rowLabel">{{ row.name }}</p>
+                </div>
+            {% endfor %}
         </div>
         <div class="seatsGuides">
           <p class="seatsGuide" id="seatsGuide--unavailibale">غیر فعال</p>
