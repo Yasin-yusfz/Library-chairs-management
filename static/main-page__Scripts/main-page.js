@@ -22,7 +22,7 @@ const mobileAboutBtn = document.querySelector("#mobile-aboutBtn");
 function updateThemeImage(theme) {
     if (!headerImg) return;
 
-    headerImg.src = (theme === 'dark') ? "/static/main-page__pictures/main-page-banner-dark.png" : "/static/main-page__pictures/header-light.png";
+    headerImg.src = (theme === 'dark') ? "./main-page__pictures/main-page-banner-dark.png" : "./main-page__pictures/header-light.png";
 }
 
 menuToggle.addEventListener('click', () => {
