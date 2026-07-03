@@ -1,5 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
+from .forms import LoginForm
+from .models import User
+
+
 
 # Create your views here.
 def index(request):
@@ -13,26 +17,65 @@ def site_footer_component(request):
 
 
 def user_login(request):
+
+    form = LoginForm(request.POST or None)
+
     if request.method == "POST":
 
-        student_id = request.POST.get('studentId')
-        admin_username = request.POST.get('adminId')
-        password = request.POST.get('password')
+        if form.is_valid():
 
-        # تشخیص نوع لاگین
-        if student_id:
-            username = str(student_id)
-        else:
-            username = admin_username
+            student_id = form.cleaned_data.get("studentId")
+            admin_username = form.cleaned_data.get("adminId")
+            password = form.cleaned_data.get("password")
 
-        user = authenticate(request, username=username, password=password)
+            user = None
 
-        if user is not None:
-            login(request, user)
-            return redirect('index')
+            # =========================
+            # ورود دانشجو
+            # =========================
+            if student_id and not admin_username:
 
-        return render(request, 'main_module/login.html', {
-            'error': 'اطلاعات ورود اشتباه است'
-        })
+                    student = User.objects.filter(student_id=student_id).first()
+                    
+                    if student:
+                      user = authenticate(
+                        request,
+                        username=student.username,
+                        password=password
+                    )
+            
 
-    return render(request, 'main_module/login.html')
+            # =========================
+            # ورود ادمین
+            # =========================
+            elif admin_username and not student_id:
+
+                user = authenticate(
+                    request,
+                    username=admin_username,
+                    password=password
+                )
+
+            # =========================
+            # ورود موفق
+            # =========================
+            if user is not None:
+                login(request, user)
+                return redirect("index")
+
+            return render(
+                request,
+                "main_module/login.html",
+                {
+                    "form": form,
+                    "error": "اطلاعات ورود اشتباه است."
+                }
+            )
+
+    return render(
+        request,
+        "main_module/login.html",
+        {
+            "form": form
+        }
+    )
