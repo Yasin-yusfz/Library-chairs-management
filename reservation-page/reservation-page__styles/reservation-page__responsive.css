@@ -10,7 +10,7 @@
         font-size: 1.8rem;
     }
 
-    .fliterStatus-btns--desktop {
+    .fliterDate-btns--desktop {
         font-size: 1.4rem;
         margin-left: 5rem;
     }
@@ -124,13 +124,13 @@
         display: none;
     }
 
-    .fliterStatus-btns--desktop {
+    .fliterDate-btns--desktop {
         display: none;
     }
 
-    .fliterStatus-btn {}
+    .fliterDate-btn {}
 
-    .fliterStatus-btn--active {}
+    .fliterDate-btn--active {}
 
     .fliterTime-btns--desktop {
         display: none;
@@ -320,12 +320,16 @@
 
 @media (max-width: 768px) {
 
+
+    .seatsWrapper--show{
+        display: flex;
+    }
+
     .seatsWrapper {
         width: 100%;
         height: 38rem;
         overflow-x: hidden;
         overflow-y: scroll;
-        display: flex;
         flex-direction: row-reverse;
         justify-content: space-around;
     }

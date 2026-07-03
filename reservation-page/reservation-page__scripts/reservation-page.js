@@ -2,13 +2,19 @@ const toggleSwitch = document.querySelector('#checkbox');
 const currentTheme = localStorage.getItem('theme');
 const menuToggle = document.querySelector('.menu-toggle');
 const hamburgerMenu = document.querySelector(".hamburger-menu");
-const filterStatusBtns = document.querySelectorAll(".fliterStatus-btn");
+const filterDateBtns = document.querySelectorAll(".fliterDate-btn");
 const filterTimeBtns = document.querySelectorAll(".fliterTime-btn");
 const mobileFiltersBtn = document.querySelector(".mobileFilters-btn");
 const mobileMenuCloseBtn = document.querySelector(".mobileFilters-menu__head-closeBtn");
 const mobileMenuSubmitBtn = document.querySelector(".mobileFilters-menu__submitBtn");
 const backDrop = document.querySelector(".backDrop");
 const mobileFiltersMenu = document.querySelector(".mobileFilters-menu");
+const seats = document.querySelectorAll(".seat");
+const todaySeats = document.querySelector("#seatsWrapper__today");
+const tomorrowSeats = document.querySelector("#seatsWrapper__tomorrow");
+const reservationMenu = document.querySelector(".reservation_menu");
+const reservationMenuCloseBtn = document.querySelector(".reservation_menu__closeBtn");
+
 
 
 
@@ -49,14 +55,22 @@ toggleSwitch.addEventListener('change', switchTheme, false);
 
 
 //تنظیم حالت اکتیو برای دکمه های فیلتر بر اساس وضعیت
-filterStatusBtns.forEach(filterStatusBtn => {
-    filterStatusBtn.addEventListener("click",()=>{
-        filterStatusBtns.forEach(statusBtn => {
-            if(statusBtn.classList.contains("fliterStatus-btn--active")){
-                statusBtn.classList.remove("fliterStatus-btn--active");
+filterDateBtns.forEach(filterDateBtn => {
+    filterDateBtn.addEventListener("click",()=>{
+        filterDateBtns.forEach(DateBtn => {
+            if(DateBtn.classList.contains("fliterDate-btn--active")){
+                DateBtn.classList.remove("fliterDate-btn--active");
             }
         });
-        filterStatusBtn.classList.add("fliterStatus-btn--active");
+        filterDateBtn.classList.add("fliterDate-btn--active");
+        if (filterDateBtn.id === "today"){
+            tomorrowSeats.classList.remove("seatsWrapper--show");
+            todaySeats.classList.add("seatsWrapper--show");
+        }
+        if (filterDateBtn.id === "tomorrow"){
+            todaySeats.classList.remove("seatsWrapper--show");
+            tomorrowSeats.classList.add("seatsWrapper--show");
+        }
     });
 });
 
@@ -90,5 +104,19 @@ mobileMenuCloseBtn.addEventListener("click",()=>{
 
 mobileMenuSubmitBtn.addEventListener("click",()=>{
     mobileFiltersMenu.classList.remove("mobileFilters-menu--show");
+    backDrop.classList.remove("backDrop--show");
+})
+
+seats.forEach(seat => {
+    seat.addEventListener("click",()=>{
+        backDrop.classList.add("backDrop--show");
+        reservationMenu.classList.add("reservation_menu--show");
+    })
+})
+
+
+reservationMenuCloseBtn.addEventListener("click",(e)=>{
+    e.preventDefault();
+    reservationMenu.classList.remove("reservation_menu--show");
     backDrop.classList.remove("backDrop--show");
 })
