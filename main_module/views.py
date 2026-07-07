@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from .forms import LoginForm
+from .forms import LoginForm, SignupForm
 from .models import User
 
 
@@ -78,4 +78,95 @@ def user_login(request):
         {
             "form": form
         }
+    )
+
+# ==========================
+# انتخاب نقش ثبت نام
+# ==========================
+
+def choose_role(request):
+
+    return render(
+        request,
+        "main_module/signup-page.html"
+    )
+
+
+
+
+
+# ==========================
+# ثبت نام مشترک
+# ==========================
+
+def signup_common(request, is_admin, template):
+
+
+    form = SignupForm(
+        request.POST or None
+    )
+
+
+    if request.method == "POST":
+
+        if form.is_valid():
+
+            fullname = form.cleaned_data["fullname"]
+
+            personnel_id = form.cleaned_data["personnel_id"]
+
+            email = form.cleaned_data["email"]
+
+            password = form.cleaned_data["password"]
+
+            user = User.objects.create_user(
+
+                username=personnel_id,
+
+                email=email,
+
+                password=password
+
+            )
+
+            user.first_name = fullname
+
+            user.is_staff = is_admin
+
+            user.save()
+
+            login(request, user)
+
+            return redirect("index")
+        
+    return render(
+        request,
+        template,
+        {
+            "form": form
+        }
+    )
+
+# ==========================
+# ثبت نام ادمین
+# ==========================
+
+def signup_admin(request):
+
+    return signup_common(
+
+        request,
+
+        is_admin=True,
+
+        template="main_module/signup-page-admin.html"
+
+    )
+    
+    
+
+def signup_student(request):
+      return render(
+        request,
+       "main_module/signup-page-student.html"
     )
