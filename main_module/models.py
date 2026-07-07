@@ -32,7 +32,7 @@ class Row(models.Model):
 class Seat(models.Model):
     number = models.IntegerField(verbose_name='شماره صندلی')
     row = models.ForeignKey(Row , on_delete=models.CASCADE , related_name='seats' , verbose_name='ردیف')
-    is_active = models.BooleanField(verbose_name='در دسترس میباشد/نمیباشد')
+    is_active = models.BooleanField(default=True ,verbose_name='در دسترس میباشد/نمیباشد')
 
     def __str__(self):
         return f'{self.row}{self.number}'
@@ -74,7 +74,7 @@ class Reservation(models.Model):
     date = models.DateField(verbose_name='تاریخ')
     timeSlot = models.CharField(choices=DJANGO_CHOICES , max_length=5 , verbose_name='زمان رزرو')
     created_at = models.DateTimeField(auto_now_add=True,verbose_name='ایجاد شده در')
-    status = models.CharField(max_length=1 , choices=Status , verbose_name='وضعیت رزرو')
+    status = models.CharField(max_length=1 , choices=Status ,default="A", verbose_name='وضعیت رزرو')
 
     def __str__(self):
         return f'{self.user} - {self.seat}'
@@ -82,6 +82,7 @@ class Reservation(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=['seat' , "date" , "timeSlot"], name='unique_seat_reservation'),
+            models.UniqueConstraint(fields=['user' ,'date', "timeSlot"], name='unique_user_reservation'),
         ]
 
         verbose_name = 'رزرو'
