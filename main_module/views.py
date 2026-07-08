@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
-from .forms import LoginForm, SignupForm
+from .forms import LoginForm, AdminSignupForm,StudentSignupForm
 from .models import User
 
 
@@ -93,44 +93,54 @@ def choose_role(request):
 
 
 
-
-
 # ==========================
 # ثبت نام مشترک
 # ==========================
 
-def signup_common(request, is_admin, template):
+def signup_common(request, form_class, is_admin, template):
 
-
-    form = SignupForm(
-        request.POST or None
-    )
-
+    form = form_class(request.POST or None)
 
     if request.method == "POST":
 
         if form.is_valid():
 
             fullname = form.cleaned_data["fullname"]
-
-            personnel_id = form.cleaned_data["personnel_id"]
-
             email = form.cleaned_data["email"]
-
             password = form.cleaned_data["password"]
 
-            user = User.objects.create_user(
+            # ======================
+            # ثبت نام ادمین
+            # ======================
 
-                username=personnel_id,
+            if is_admin:
 
-                email=email,
+                personnel_id = form.cleaned_data["personnel_id"]
 
-                password=password
+                user = User.objects.create_user(
+                    username=personnel_id,
+                    email=email,
+                    password=password
+                )
 
-            )
+            # ======================
+            # ثبت نام دانشجو
+            # ======================
+
+            else:
+
+                student_id = form.cleaned_data["student_id"]
+
+                user = User.objects.create_user(
+                    username=str(student_id),
+                    email=email,
+                    password=password
+                )
+
+                user.student_id = student_id
 
             user.first_name = fullname
-
+            user.fullname = fullname
             user.is_staff = is_admin
 
             user.save()
@@ -138,7 +148,7 @@ def signup_common(request, is_admin, template):
             login(request, user)
 
             return redirect("index")
-        
+
     return render(
         request,
         template,
@@ -154,19 +164,19 @@ def signup_common(request, is_admin, template):
 def signup_admin(request):
 
     return signup_common(
-
         request,
-
-        is_admin=True,
-
-        template="main_module/signup-page-admin.html"
-
+        AdminSignupForm,
+        True,
+        "main_module/signup-page-admin.html"
     )
     
     
-
+# ثبت نام دانشجو
 def signup_student(request):
-      return render(
+
+    return signup_common(
         request,
-       "main_module/signup-page-student.html"
+        StudentSignupForm,
+        False,
+        "main_module/signup-page-student.html"
     )
