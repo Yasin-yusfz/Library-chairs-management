@@ -3,11 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleSwitch = document.querySelector('#checkbox');
     const img = document.querySelector(".left__body-section_img");
 
-    const passwordInput = document.querySelector("#password");
-    const confirmPassInput = document.querySelector("#confirm-password");
+    const passwordInput = document.querySelector("#input_password input");
+    const confirmPassInput = document.querySelector("#input_confrimPassword input");
 
-    const passEye = document.querySelector("#seePass");
-    const confirmPassEye = document.querySelector("#seeConfirmPass");
+    const passEye = document.querySelector("#input_password .see__password");
+    const confirmPassEye = document.querySelector("#input_confrimPassword .see__password");
 
     function updateThemeImage(theme) {
         if (!img) return;

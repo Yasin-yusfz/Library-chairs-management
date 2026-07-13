@@ -15,7 +15,10 @@ const togglePasswordAdmin = document.querySelector(".input-eye-admin");
 function updateThemeImage(theme) {
     if (!loginBanner) return;
 
-    loginBanner.src = (theme === 'dark') ? "./Images/login-banner-dark.png" : "./Images/login-banner.jpg";
+    loginBanner.src =
+        theme === "dark"
+            ? loginBanner.dataset.dark
+            : loginBanner.dataset.light;
 }
 
 

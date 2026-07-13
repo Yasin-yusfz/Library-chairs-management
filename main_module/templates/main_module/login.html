@@ -20,8 +20,8 @@
         <!-- top bar -->
         <div class="top-bar">
             <div class="brand">
-                <a href="../main.page/main-pag.html" class="brand__name">LibSeat</a>
-                <a href="../main.page/main-pag.html" class="brand__logo-link">
+                <a href="{% url 'index' %}" class="brand__name">LibSeat</a>
+                <a href="{% url 'index' %}" class="brand__logo-link">
                     <img src="{% static 'icons/logo.svg' %}" alt="LibSeat" class="brand__logo">
                 </a>
             </div>
@@ -113,7 +113,7 @@
                                 <input type="checkbox" class="remember-me__check">
                                 <span>مرا به خاطر بسپار</span>
                             </label>
-                            <a href="../ForgotPass/ForgotPass.html" class="forgot-pass">
+                            <a href="{% url 'forgot_password' %}" class="forgot-pass">
                                 رمز عبور خود را فراموش کرده‌اید؟
                             </a>
                         </div>
@@ -161,9 +161,10 @@
                                 <input type="checkbox" class="remember-me__check">
                                 <span>مرا به خاطر بسپار</span>
                             </label>
-                            <a href="../ForgotPass/ForgotPass.html" class="forgot-pass">
+                            <a href="{% url 'forgot_password' %}" class="forgot-pass">
                                 رمز عبور خود را فراموش کرده‌اید؟
                             </a>
+                        
                         </div>
 
                         <button type="submit" class="btn-login">
@@ -175,7 +176,9 @@
 
                     <p class="register-prompt">
                         حساب کاربری ندارید؟
-                        <a href="../signUp-page/signUp-page.html" class="register-prompt__link">ثبت‌نام کنید</a>
+                        <a href="{% url 'signup' %}" class="register-prompt__link">
+                            ثبت‌ نام کنید
+                        </a>
                     </p>
 
                 </div>
@@ -184,8 +187,12 @@
             <!-- ستون چپ -->
             <div class="login-banner">
                 <div class="login-banner__img">
-                    <img src="{% static 'Images/login-banner.jpg' %}" alt="سامانه رزرو صندلی کتابخانه"
-                        class="login-banner__img-img">
+                    <img src="{% static 'Images/login-banner.jpg' %}" 
+                        class="login-banner__img-img"
+                        data-light="{% static 'Images/login-banner.jpg' %}"
+                        data-dark="{% static 'Images/login-banner-dark.png' %}"
+                        alt="سامانه رزرو صندلی کتابخانه">
+                    
                 </div>
             </div>
 

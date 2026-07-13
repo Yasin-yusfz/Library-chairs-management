@@ -113,18 +113,134 @@ class AdminSignupForm(SignupBaseForm):
 
 class StudentSignupForm(SignupBaseForm):
 
-    student_id = forms.IntegerField()
+    student_id = forms.CharField(max_length=9, label="شماره دانشجویی" )
+
 
     def clean_student_id(self):
 
         student_id = self.cleaned_data["student_id"]
 
+        # فقط عدد
+        if not student_id.isdigit():
+            raise forms.ValidationError(
+                "شماره دانشجویی باید فقط شامل عدد باشد"
+            )
+            
+        # دقیقا ۹ رقم
+        if len(student_id) != 9:
+            raise forms.ValidationError(
+                "شماره دانشجویی باید ۹ رقم باشد."
+            )
+            
+        # جلوگیری از صفرهای غیرواقعی
+        if student_id.startswith("0"):
+            raise forms.ValidationError(
+                "شماره دانشجویی معتبر نیست."
+            )
+ 
         if User.objects.filter(
-                student_id=student_id
+                student_id=int(student_id)
         ).exists():
 
             raise forms.ValidationError(
                 "این شماره دانشجویی قبلاً ثبت شده است."
             )
 
+        return int(student_id)
+
+
+#=====================================
+# فرم بازیابی رمز عبور
+#=====================================
+
+class ForgotPasswordForm(forms.Form):
+
+    student_id = forms.IntegerField(
+        label="شماره دانشجویی"
+    )
+
+    phone_number = forms.CharField(
+        max_length=11,
+        label="شماره موبایل"
+    )
+
+    def clean_student_id(self):
+
+        student_id = self.cleaned_data["student_id"]
+
+        if not User.objects.filter(
+            student_id=student_id
+        ).exists():
+
+            raise forms.ValidationError(
+                "دانشجویی با این شماره دانشجویی یافت نشد."
+            )
+
         return student_id
+    
+    def clean_phone_number(self):
+        
+        phone = self.cleaned_data["phone_number"]
+        
+        if not phone.isdigit():
+            raise forms.ValidationError(
+                "شماره موبایل باید فقط عدد باشد."
+            )
+        
+        if len(phone) != 11:
+            raise forms.ValidationError(
+                "شماره موبایل باید ۱۱ رقم باشد."
+            )
+
+        if not phone.startswith("09"):
+            raise forms.ValidationError(
+                "شماره موبایل معتبر نیست."
+            )
+            
+        return phone
+    
+#=======================================
+#  فرم تغییر رمز عبور
+#=======================================
+
+class ResetPasswordForm(forms.Form):
+
+    verification_code = forms.CharField(
+        max_length=6,
+        min_length=6,
+        label="کد تایید"
+    )
+
+    password = forms.CharField(
+        widget=forms.PasswordInput,
+        label="رمز عبور جدید"
+    )
+
+    confirm_password = forms.CharField(
+        widget=forms.PasswordInput,
+        label="تکرار رمز عبور جدید"
+    )
+    
+    def clean_verification_code(self):
+        code = self.cleaned_data.get("verification_code")
+
+        if not code.isdigit():
+            raise forms.ValidationError(
+                 "کد تایید باید فقط عدد باشد "
+            )
+        return code
+
+    def clean(self):
+
+        cleaned_data = super().clean()
+
+        password = cleaned_data.get("password")
+        confirm_password = cleaned_data.get("confirm_password")
+
+        if password != confirm_password:
+
+            raise forms.ValidationError(
+                "رمز عبور و تکرار آن یکسان نیست."
+            )
+
+        return cleaned_data

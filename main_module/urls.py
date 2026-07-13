@@ -13,10 +13,13 @@ urlpatterns =[
     # ثبت نام ادمین
     path( 'signup/admin/', views.signup_admin, name='signup_admin'),
     
-    path("signup/student/", views.signup_student, name="signup_student"),
+    # ثبت نام دانشجو
+    path('signup/student/', views.signup_student, name='signup_student'),
     
-
-
+    # فراموشی رمز عبور
+    path('forgot-password/', views.forgot_password, name='forgot_password'),
+    path('reset-password/', views.reset_password, name='reset_password'),
+    path('password-reset-success/', views.password_reset_success, name='password_reset_success',)
 ]
 
     
