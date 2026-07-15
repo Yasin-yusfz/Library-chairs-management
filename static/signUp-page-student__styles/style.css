@@ -1,8 +1,7 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
+/* http://meyerweb.com/eric/tools/css/reset/
    v2.0 | 20110126
    License: none (public domain)
 */
-
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -12,61 +11,64 @@ b, u, i, center,
 dl, dt, dd, ol, ul, li,
 fieldset, form, label, legend,
 table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
 menu, nav, output, ruby, section, summary,
 time, mark, audio, video {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	font-size: 100%;
-	font: inherit;
-	vertical-align: baseline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
 }
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
+
+article, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
-	display: block;
+    display: block;
 }
+
 body {
-	line-height: 1;
+    line-height: 1;
 }
+
 ol, ul {
-	list-style: none;
+    list-style: none;
 }
+
 blockquote, q {
-	quotes: none;
+    quotes: none;
 }
+
 blockquote:before, blockquote:after,
 q:before, q:after {
-	content: '';
-	content: none;
+    content: '';
+    content: none;
 }
+
 table {
-	border-collapse: collapse;
-	border-spacing: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
 }
 
 /* کد حالت دارک و لایت */
-.theme-switch-wrapper {
+.theme-switch-wrapper{
     display: flex;
     align-items: center;
 }
 
-.theme-switch {
+.theme-switch{
     display: inline-block;
     height: 3rem;
     width: 6rem;
     position: relative;
 }
 
-
-.theme-switch input {
+.theme-switch input{
     display: none;
 }
 
-
-.slider {
+.slider{
     background-color: #e2e8f0;
     bottom: 0;
     cursor: pointer;
@@ -76,22 +78,16 @@ table {
     top: 0;
     transition: background-color 0.4s ease;
     border-radius: 3.4rem;
-    /* 34px */
 }
 
-
-.ball {
+.ball{
     background-color: white;
     border-radius: 50%;
     height: 2.4rem;
-    /* 24px */
     width: 2.4rem;
-    /* 24px */
     position: absolute;
     left: 0.3rem;
-    /* 3px */
     bottom: 0.3rem;
-    /* 3px */
     transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     display: flex;
     align-items: center;
@@ -99,54 +95,42 @@ table {
     box-shadow: 0 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
 }
 
-
-.sun-icon {
+.sun-icon{
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f59e0b;
     display: block;
 }
 
-.moon-icon {
+.moon-icon{
     width: 1.6rem;
-    /* 16px */
     height: 1.6rem;
     color: #f8fafc;
     display: none;
 }
 
-
-
-
-input:checked+.slider {
+input:checked+.slider{
     background-color: #334155;
 }
 
-
-input:checked+.slider .ball {
+input:checked+.slider .ball{
     transform: translateX(3rem);
     background-color: #1e293b;
 }
 
-
-input:checked+.slider .ball .sun-icon {
+input:checked+.slider .ball .sun-icon{
     display: none;
 }
 
-input:checked+.slider .ball .moon-icon {
+input:checked+.slider .ball .moon-icon{
     display: block;
 }
-
-
 
 /* فونت */
 @font-face{
     font-family: 'vazirfont';
     src: url(../Vazir.ttf);
 }
-
-
 
 /* متغییر ها */
 :root{
@@ -185,19 +169,18 @@ a{
     text-decoration: none;
 }
 
-
 /* استایل های header */
 .header{
-	width: 100%;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-top: 5px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
 }
 
 .header__lef-section{
-	display: flex;
-	align-items: center;
+    display: flex;
+    align-items: center;
     margin-left: 40px;
 }
 
@@ -206,7 +189,6 @@ a{
     height: 38px;
     margin-right: 20px;
     color: var(--text-color);
-    
 }
 
 .theme-switch-wrapper{
@@ -242,7 +224,6 @@ a{
     margin-right: 10px;
     font-size: 22px;
     font-weight: 900;
-
 }
 
 .header__right-section_img{
@@ -255,17 +236,14 @@ a{
     align-items: center;
     justify-content: space-between;
     margin-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
 }
 
 .left__body-section{
- width: 582px;
- margin-left: 90px;
- display: flex;
- align-items: center;
- position: relative;
+    width: 582px;
+    margin-left: 90px;
+    display: flex;
+    align-items: center;
+    position: relative;
 }
 
 .left__body-section::after{
@@ -279,7 +257,6 @@ a{
     right: 0;
     top: 0;
 }
-
 
 .left__body-section_img{
     width: 100%;
@@ -307,8 +284,10 @@ a{
     width: 100%;
 }
 
+/* ===== تغییر ۱: اضافه شدن margin-bottom برای فاصله‌ی ثابت بین فیلدها ===== */
 .right__body-section_input{
     width: 100%;
+    margin-bottom: 20px;
 }
 
 .label{
@@ -324,8 +303,7 @@ input::placeholder{
     font-size: 15px;
 }
 
-
-
+/* ===== تغییر ۲: margin-bottom کم شد از 30px به 10px ===== */
 .input-container{
     width: 100%;
     height: 42px;
@@ -334,17 +312,15 @@ input::placeholder{
     display: flex;
     align-items: center;
     margin-top: 14px;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     justify-content: right;
     flex-direction: row-reverse;
     background-color: var(--inputs-bg-color);
 }
 
-
 .input-container--pass{
     justify-content: space-between;
 }
-
 
 #input_password{
     display: flex;
@@ -363,7 +339,6 @@ input::placeholder{
     width: 27px;
     height: 27px;
     margin-right: 10px;
-    
 }
 
 .input{
@@ -390,13 +365,11 @@ input::placeholder{
     color: var(--see-password-color);
 }
 
-
 .accept_rules{
     display: flex;
     align-items: center;
     justify-content: right;
     flex-direction: row-reverse;
-    
 }
 
 #accept_rules_checkbox{
@@ -406,7 +379,7 @@ input::placeholder{
 }
 
 .checkbox_title{
-    color: var(--links-color) ;
+    color: var(--links-color);
     font-size: 16px;
     margin-left: 4px;
 }
@@ -414,6 +387,7 @@ input::placeholder{
 .checkbox_text{
     font-size: 16px;
 }
+
 .submit{
     display: flex;
     flex-direction: column;
@@ -468,39 +442,30 @@ input::placeholder{
 
 .login{
     color: var(--links-color);
-
 }
 
 @media screen and (max-width:1400px) {
-    
     .left__body-section{
         min-width: 532px;
         margin-left: 20px;
     }
-
     .right__body-section{
         width: 100%;
         height: auto;
         margin-right: 30px;
         padding-left: 20px;
     }
-
     .right__body-section_container{
         width: 100%;
         margin-left: 10px;
     }
-
     .input{
         width: 500px;
     }
-
     .sinup_btn{
         width: 100%;
     }
-
-
 }
-
 
 @media screen and (max-width:1200px) {
     .left__body-section{
@@ -630,8 +595,6 @@ input::placeholder{
     .input-container{
         width: 100%;
     }
-
-    
 }
 
 @media screen and (max-width:586px) {
@@ -691,5 +654,4 @@ input::placeholder{
         height: 25px;
         margin-left: 8px;
     }
-
 }

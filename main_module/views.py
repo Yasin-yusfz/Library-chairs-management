@@ -5,6 +5,7 @@ from .models import User
 import random
 from django.utils import timezone
 
+
 # Create your views here.
 def index(request):
     return render(request , 'main_module/index.html')
@@ -19,7 +20,7 @@ def site_footer_component(request):
 def user_login(request):
 
     form = LoginForm(request.POST or None)
-
+    active_role = request.POST.get("active_role", "student")
     if request.method == "POST":
 
         if form.is_valid():
@@ -29,6 +30,7 @@ def user_login(request):
             password = form.cleaned_data.get("password")
 
             user = None
+            student = None
 
             # =========================
             # ورود دانشجو
@@ -49,6 +51,8 @@ def user_login(request):
             # ورود ادمین
             # =========================
             elif admin_username and not student_id:
+                
+                active_role = "admin"
 
                 user = authenticate(
                     request,
@@ -62,21 +66,43 @@ def user_login(request):
             if user is not None:
                 login(request, user)
                 return redirect("index")
+            
+            # اگر دانشجو پیدا نشد
+            if student_id and not admin_username and student is None:
+                form.add_error(
+                   "studentId",
+                   "دانشجویی با این شماره دانشجویی یافت نشد"
+                )
+                
+            # اگر ادمین پیدا نشد
+            elif admin_username and not student_id:
+                admin = User.objects.filter(username=admin_username).first()
 
-            return render(
-                request,
-                "main_module/login.html",
-                {
-                    "form": form,
-                    "error": "اطلاعات ورود اشتباه است."
-                }
-            )
+                if admin is None:
+                    form.add_error(
+                       "adminId",
+                       "نام کاربری وارد شده وجود ندارد"
+                    )
+                else:
+                    form.add_error(
+                       "password",
+                       "رمز عبور اشتباه است"
+                    )
+                    
+            # اگر دانشجو وجود داشت ولی رمز اشتباه بود
+            elif student_id and not admin_username:
+                form.add_error(
+                   "password",
+                   "رمز عبور اشتباه است"
+                )
+
 
     return render(
         request,
         "main_module/login.html",
         {
-            "form": form
+            "form": form,
+            "active_role": active_role
         }
     )
 
@@ -250,7 +276,7 @@ def reset_password(request):
             if created and timezone.now().timestamp() - created > 180:
                 form.add_error(
                     "verification_code",
-                    "کد تایید منقضی شده است."
+                    "کد تایید منقضی شده است"
                 )
 
 
@@ -258,7 +284,7 @@ def reset_password(request):
 
                 form.add_error(
                     "verification_code",
-                    "کد تایید اشتباه است."
+                    "کد تایید اشتباه است"
                 )
 
             else:
@@ -284,7 +310,7 @@ def reset_password(request):
                     return redirect("password_reset_success")
                 
                 else:
-                    form.add_error(None, "کاربر یافت نشد.")
+                    form.add_error(None, "کاربر یافت نشد")
 
                     
 

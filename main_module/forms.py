@@ -1,5 +1,6 @@
 from django import forms
 from .models import User
+import re
 
 
 class LoginForm(forms.Form):
@@ -16,7 +17,10 @@ class LoginForm(forms.Form):
 
     password = forms.CharField(
         widget=forms.PasswordInput,
-        label="رمز عبور"
+        label="رمز عبور",
+        error_messages={
+            "required": "رمز عبور را وارد کنید"
+        }
     )
 
     def clean(self):
@@ -27,12 +31,12 @@ class LoginForm(forms.Form):
 
         if not student_id and not admin_id:
             raise forms.ValidationError(
-                "شماره دانشجویی یا نام کاربری ادمین را وارد کنید."
+                "شماره دانشجویی یا نام کاربری ادمین را وارد کنید"
             )
 
         if student_id and admin_id:
             raise forms.ValidationError(
-                "فقط یکی از گزینه‌ها را وارد کنید."
+                "فقط یکی از گزینه‌ها را وارد کنید"
             )
 
         return cleaned_data
@@ -62,10 +66,36 @@ class SignupBaseForm(forms.Form):
 
         if User.objects.filter(email=email).exists():
             raise forms.ValidationError(
-                "این ایمیل قبلاً ثبت شده است."
+                "این ایمیل قبلاً ثبت شده است"
             )
 
         return email
+    
+    def clean_password(self):
+
+     password = self.cleaned_data["password"]
+
+     if len(password) < 8:
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل ۸ کاراکتر باشد."
+        )
+
+     if not re.search(r"[A-Z]", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک حرف بزرگ انگلیسی داشته باشد."
+        )
+
+     if not re.search(r"[a-z]", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک حرف کوچک انگلیسی داشته باشد."
+        )
+
+     if not re.search(r"\d", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک عدد داشته باشد."
+        )
+
+     return password
 
     def clean(self):
 
@@ -74,11 +104,8 @@ class SignupBaseForm(forms.Form):
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
-        if password != confirm_password:
-            raise forms.ValidationError(
-                "رمز عبور و تکرار آن یکسان نیست."
-            )
-
+        if password and confirm_password and password != confirm_password:
+            self.add_error('confirm_password', "رمز عبور و تکرار آن یکسان نیست")
         return cleaned_data
 
 
@@ -101,7 +128,7 @@ class AdminSignupForm(SignupBaseForm):
         ).exists():
 
             raise forms.ValidationError(
-                "این شماره پرسنلی قبلاً ثبت شده است."
+                "این شماره پرسنلی قبلاً ثبت شده است"
             )
 
         return personnel_id
@@ -129,13 +156,13 @@ class StudentSignupForm(SignupBaseForm):
         # دقیقا ۹ رقم
         if len(student_id) != 9:
             raise forms.ValidationError(
-                "شماره دانشجویی باید ۹ رقم باشد."
+                "شماره دانشجویی باید ۹ رقم باشد"
             )
             
         # جلوگیری از صفرهای غیرواقعی
         if student_id.startswith("0"):
             raise forms.ValidationError(
-                "شماره دانشجویی معتبر نیست."
+                "شماره دانشجویی معتبر نیست"
             )
  
         if User.objects.filter(
@@ -143,7 +170,7 @@ class StudentSignupForm(SignupBaseForm):
         ).exists():
 
             raise forms.ValidationError(
-                "این شماره دانشجویی قبلاً ثبت شده است."
+                "این شماره دانشجویی قبلاً ثبت شده است"
             )
 
         return int(student_id)
@@ -173,7 +200,7 @@ class ForgotPasswordForm(forms.Form):
         ).exists():
 
             raise forms.ValidationError(
-                "دانشجویی با این شماره دانشجویی یافت نشد."
+                "دانشجویی با این شماره دانشجویی یافت نشد"
             )
 
         return student_id
@@ -184,17 +211,17 @@ class ForgotPasswordForm(forms.Form):
         
         if not phone.isdigit():
             raise forms.ValidationError(
-                "شماره موبایل باید فقط عدد باشد."
+                "شماره موبایل باید فقط عدد باشد"
             )
         
         if len(phone) != 11:
             raise forms.ValidationError(
-                "شماره موبایل باید ۱۱ رقم باشد."
+                "شماره موبایل باید ۱۱ رقم باشد"
             )
 
         if not phone.startswith("09"):
             raise forms.ValidationError(
-                "شماره موبایل معتبر نیست."
+                "شماره موبایل معتبر نیست"
             )
             
         return phone
@@ -240,7 +267,33 @@ class ResetPasswordForm(forms.Form):
         if password != confirm_password:
 
             raise forms.ValidationError(
-                "رمز عبور و تکرار آن یکسان نیست."
+                "رمز عبور و تکرار آن یکسان نیست"
             )
 
         return cleaned_data
+    
+    def clean_password(self):
+
+     password = self.cleaned_data["password"]
+
+     if len(password) < 8:
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل ۸ کاراکتر باشد."
+        )
+
+     if not re.search(r"[A-Z]", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک حرف بزرگ انگلیسی داشته باشد."
+        )
+
+     if not re.search(r"[a-z]", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک حرف کوچک انگلیسی داشته باشد."
+        )
+
+     if not re.search(r"\d", password):
+        raise forms.ValidationError(
+            "رمز عبور باید حداقل یک عدد داشته باشد."
+        )
+
+     return password

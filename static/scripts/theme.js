@@ -55,7 +55,7 @@ toggleSwitch.addEventListener('change', switchTheme, false);
 
 // پیاده سازی تغییر بین فرم ها و دکمه های اکتیو
 adminRoleTab.addEventListener("click",(e)=>{
-    e.preventDefault;
+    e.preventDefault();
     studentRoleTab.classList.remove("role-tab__active");
     adminRoleTab.classList.add("role-tab__active");
     studentForm.classList.remove("login-form__active");
@@ -64,7 +64,7 @@ adminRoleTab.addEventListener("click",(e)=>{
 });
 
 studentRoleTab.addEventListener("click",(e)=>{
-    e.preventDefault;
+    e.preventDefault();
     adminRoleTab.classList.remove("role-tab__active");
     studentRoleTab.classList.add("role-tab__active");
     adminForm.classList.remove("login-form__active");
