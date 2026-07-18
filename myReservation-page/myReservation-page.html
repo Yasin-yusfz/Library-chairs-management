@@ -147,8 +147,94 @@
           </div>
         </div>
       </div>
+      <div class="filter-box" role="tablist" aria-label="فیلتر وضعیت رزرو">
+        <button class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">همه</button>
+        <button class="filter-chip" data-filter="active" role="tab" aria-selected="false">فعال</button>
+        <button class="filter-chip" data-filter="done" role="tab" aria-selected="false">انجام شده</button>
+        <button class="filter-chip" data-filter="cancelled" role="tab" aria-selected="false">لغو شده</button>
+        <button class="filter-chip" data-filter="noshow" role="tab" aria-selected="false">عدم حضور</button>
+      </div>
+      <!-- ===== جدول دسکتاپ/تبلت ===== -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th class="col-seat">صندلی</th>
+                <th class="col-library">کتابخانه</th>
+                <th class="col-date">تاریخ</th>
+                <th class="col-time">ساعت</th>
+                <th class="col-status">وضعیت</th>
+                <th class="col-actions">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- ردیف‌ها با جاوااسکریپت رندر می‌شوند -->
+            </tbody>
+          </table>
+
+          <div class="empty-state" id="table-empty" hidden>
+            <p>رزروی با این وضعیت پیدا نشد.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== لیست کارتی موبایل ===== -->
+      <div class="card-list" id="card-list">
+        <!-- کارت‌ها با جاوااسکریپت رندر می‌شوند -->
+      </div>
+      <!-- ===== حالت خالی لیست موبایل ===== -->
+      <div class="empty-state" id="card-empty" hidden>
+        <p>رزروی با این وضعیت پیدا نشد.</p>
+      </div>
     </div>
   </main>
+  <!-- ===== مودال تایید لغو رزرو ===== -->
+  <div class="modal-overlay" id="confirm-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <button class="modal-close" id="confirm-close" aria-label="بستن">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="modal-icon modal-icon--warning">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 8.5V13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="16.3" r="1.05" fill="currentColor"/>
+          <path d="M10.29 3.86 1.82 18a1.5 1.5 0 0 0 1.29 2.25h17.78A1.5 1.5 0 0 0 22.18 18L13.71 3.86a1.5 1.5 0 0 0-2.6 0Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="confirm-title">لغو رزرو</h2>
+      <p class="modal-text">آیا از لغو این رزرو اطمینان دارید؟<br>پس از لغو، این صندلی برای سایر دانشجویان قابل رزرو خواهد بود</p>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirm-cancel-btn">انصراف</button>
+        <button class="btn btn-danger" id="confirm-ok-btn">لغو رزرو</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== مودال موفقیت لغو رزرو ===== -->
+  <div class="modal-overlay" id="success-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <button class="modal-close" id="success-close" aria-label="بستن">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="modal-icon modal-icon--success">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12.5 9.5 17 19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="success-title">رزرو شما با موفقیت لغو شد</h2>
+      <p class="modal-text">رزرو شما با موفقیت لغو شد و صندلی مجدداً در دسترس سایر کاربران قرار گرفت</p>
+
+      <div class="modal-actions modal-actions--single">
+        <button class="btn btn-primary" id="success-ok-btn">متوجه شدم</button>
+      </div>
+    </div>
+  </div>
   <footer class="site-footer">
     <div class="footer-newsletter">
       <div class="footer-newsletter__inner">

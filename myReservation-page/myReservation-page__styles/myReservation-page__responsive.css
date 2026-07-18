@@ -5,9 +5,7 @@
     }
 }
 
-@media (max-width: 1400px) {
-   
-}
+@media (max-width: 1400px) {}
 
 @media (max-width: 1200px) {
     .nav-items {
@@ -31,7 +29,8 @@
     .theme-switch-wrapper {
         transform: scale(0.8);
     }
-    .historyCard{
+
+    .historyCard {
         gap: 0.5rem;
         padding: 1rem 1.5rem;
         width: 24rem;
@@ -48,32 +47,40 @@
     .nav-item {
         font-size: 1.4rem;
     }
-    .page-title h1{
-       font-size: 2.5rem;
+
+    .page-title h1 {
+        font-size: 2.5rem;
     }
-    .page-title p{
+
+    .page-title p {
         margin-top: 0.6rem;
         font-size: 1.6rem;
     }
-    .historyCards{
+
+    .historyCards {
         margin-top: 5rem;
     }
-    .historyCard{
+
+    .historyCard {
         gap: 0.5rem;
         padding: 0.5rem 0.3rem;
         width: 20rem;
     }
-    .historyCard__svgWrapper{
+
+    .historyCard__svgWrapper {
         scale: 0.75;
     }
-    .historyCard__content{
+
+    .historyCard__content {
         margin-right: 0.7rem;
     }
-    .historyCard__content h3{
+
+    .historyCard__content h3 {
         font-size: 1.4rem;
         font-weight: 500;
     }
-    .historyCard__content h2{
+
+    .historyCard__content h2 {
         font-size: 2rem;
         margin-top: -0.1rem;
     }
@@ -117,33 +124,64 @@
         display: none;
     }
 
-    .page-title{
+    .page-title {
         width: 100%;
         text-align: center;
     }
-    .historyCards{
+
+    .historyCards {
         flex-wrap: wrap;
         padding: 0 1rem;
         justify-content: center;
         gap: 1.5rem;
     }
-    .historyCard{
+
+    .historyCard {
         padding: 1.5rem;
         width: 27rem;
     }
-    .historyCard__svgWrapper{
+
+    .historyCard__svgWrapper {
         width: 5.5rem;
         height: 5.5rem;
     }
-    .historyCard__content{
+
+    .historyCard__content {
         margin-right: 0.7rem;
     }
-    .historyCard__content h3{
+
+    .historyCard__content h3 {
         font-size: 1.6rem;
     }
-    .historyCard__content h2{
+
+    .historyCard__content h2 {
         font-size: 2.2rem;
         margin-top: 0.5rem;
+    }
+
+    .filter-box {
+        padding: 8px;
+        gap: 6px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-box::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-chip {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .table-card {
+        display: none;
+    }
+
+    .card-list {
+        display: flex;
     }
 
 
@@ -378,37 +416,48 @@
 
 }
 
-@media (max-width: 625px) {
-   
-}
+@media (max-width: 625px) {}
 
-@media (max-width:614px){
-    .nav-logo__img{
+@media (max-width:614px) {
+    .nav-logo__img {
         width: 3rem;
     }
+
     .nav-logo__text-title {
         font-size: 1.7rem;
     }
-    .historyCard{
+
+    .historyCard {
         padding: 0.5rem 0.3rem;
         width: 20rem;
     }
-    .historyCard__svgWrapper{
+
+    .historyCard__svgWrapper {
         scale: 0.75;
     }
-    .historyCard__content{
+
+    .historyCard__content {
         margin-right: 0.7rem;
     }
-    .historyCard__content h3{
+
+    .historyCard__content h3 {
         font-size: 1.4rem;
     }
-    .historyCard__content h2{
+
+    .historyCard__content h2 {
         font-size: 2rem;
         margin-top: 0.5rem;
     }
 }
 
 @media (max-width: 540px) {
+    .filter-box{
+        justify-content: space-around;
+    }
+    .filter-chip {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
     .footer-col--about h2 {
         font-size: 2rem;
     }
@@ -424,49 +473,68 @@
 }
 
 @media (max-width: 465px) {
-    .historyCards{
+    .historyCards {
         padding: 0;
     }
-    .historyCard{
+
+    .historyCard {
         padding: 0.3rem 0.1rem;
         width: 18rem;
     }
-    .historyCard__svgWrapper{
+
+    .historyCard__svgWrapper {
         scale: 0.68;
     }
-    .historyCard__content{
+
+    .historyCard__content {
         margin-right: -0.3rem;
     }
-    .historyCard__content h3{
+
+    .historyCard__content h3 {
         font-size: 1.3rem;
     }
-    .historyCard__content h2{
+
+    .historyCard__content h2 {
         font-size: 1.8rem;
         margin-top: -0.5rem;
     }
 }
 
 @media (max-width: 400px) {
-    .page-title h1{
+    .page-title h1 {
         font-size: 2.3rem;
-     }
-     .page-title p{
-         margin-top: 0.4rem;
-         font-size: 1.4rem;
-     }
-     .historyCards{
+    }
+
+    .page-title p {
+        margin-top: 0.4rem;
+        font-size: 1.4rem;
+    }
+
+    .historyCards {
         margin-top: 3rem;
-     }
-     .historyCard{
+    }
+
+    .historyCard {
         padding: 0.3rem 0.1rem;
         width: 15.5rem;
     }
-    .footerCols{
-      margin-top: 6rem;
+
+    .footerCols {
+        margin-top: 6rem;
+    }
+}
+
+@media (max-width: 380px){
+    .modal{ padding:22px 16px; }
+    .modal-actions{ flex-direction:column-reverse; }
+    .filter-chip {
+        padding: 4px 10px;
+        font-size: 12px;
     }
   }
-  @media (max-width: 362px) {
-    .footerCols{
-      margin-top: 7rem;
+
+@media (max-width: 362px) {
+    .footerCols {
+        margin-top: 7rem;
     }
-  }
+}
