@@ -177,7 +177,7 @@ class StudentSignupForm(SignupBaseForm):
 
 
 #=====================================
-# فرم بازیابی رمز عبور
+#  فرم بازیابی رمز عبور دانشجو
 #=====================================
 
 class ForgotPasswordForm(forms.Form):
@@ -226,6 +226,61 @@ class ForgotPasswordForm(forms.Form):
             
         return phone
     
+    
+#=====================================
+#  فرم بازیابی رمز عبور ادمین
+#=====================================
+
+class AdminForgotPasswordForm(forms.Form):
+
+    username = forms.CharField(
+        label="نام کاربری"
+    )
+
+    phone_number = forms.CharField(
+        max_length=11,
+        label="شماره موبایل"
+    )
+
+    def clean_username(self):
+
+        username = self.cleaned_data["username"]
+
+        user = User.objects.filter(username=username).first()
+
+        if user is None:
+            raise forms.ValidationError(
+                       "ادمینی با این نام کاربری یافت نشد."
+            )
+
+        if not user.is_staff or not user.is_active:
+            raise forms.ValidationError(
+                       "حساب کاربری شما هنوز توسط مدیر سیستم تایید نشده است."
+            )
+
+        return username
+
+    def clean_phone_number(self):
+
+        phone = self.cleaned_data["phone_number"]
+
+        if not phone.isdigit():
+            raise forms.ValidationError(
+                "شماره موبایل باید فقط عدد باشد."
+            )
+
+        if len(phone) != 11:
+            raise forms.ValidationError(
+                "شماره موبایل باید ۱۱ رقم باشد."
+            )
+
+        if not phone.startswith("09"):
+            raise forms.ValidationError(
+                "شماره موبایل معتبر نیست."
+            )
+
+        return phone
+    
 #=======================================
 #  فرم تغییر رمز عبور
 #=======================================
@@ -264,11 +319,8 @@ class ResetPasswordForm(forms.Form):
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
-        if password != confirm_password:
-
-            raise forms.ValidationError(
-                "رمز عبور و تکرار آن یکسان نیست"
-            )
+        if password and confirm_password and password != confirm_password:
+            self.add_error('confirm_password', "رمز عبور و تکرار آن یکسان نیست")
 
         return cleaned_data
     

@@ -58,6 +58,14 @@
             <div class="login-right">
                 <div class="login-card">
 
+                    {% if messages %}
+                        <div class="form-success-box">
+                            {% for message in messages %}
+                                <p class="form-success">{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
                     <div class="login-card__header">
                         <h1 class="login-card__title">خوش آمدید</h1>
                         <p class="login-card__subtitle">
@@ -201,7 +209,7 @@
                                 <input type="checkbox" class="remember-me__check">
                                 <span>مرا به خاطر بسپار</span>
                             </label>
-                            <a href="{% url 'forgot_password' %}" class="forgot-pass">
+                            <a href="{% url 'admin_forgot_password' %}" class="forgot-pass">
                                 رمز عبور خود را فراموش کرده‌اید؟
                             </a>
                         

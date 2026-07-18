@@ -87,23 +87,42 @@
                 {% endfor %}
 
 
-                <form class="form" method="POST" action="{% url 'forgot_password' %}">
+                <form class="form" method="POST" action="{% if is_admin %}{% url 'admin_forgot_password' %}{% else %}{% url 'forgot_password' %}{% endif %}">
                     {% csrf_token %}
-                    <div class="form-group">
-                        <label class="form-label" for="studentId">
-                            شماره دانشجویی :
-                        </label>
-                        <div class="input-wrap">
-                            <input type="text" id="studentId" name="student_id" value="{{ form.student_id.value|default:'' }}" inputmode="numeric" pattern="[0-9]*"
-                                autocomplete="off" class="form-input" placeholder="شماره دانشجویی خود را وارد کنید"  required
-                            >
-                        </div>
-                        {% for error in form.student_id.errors %}
-                            <p class="error">
-                                {{ error }}
-                            </p>
-                        {% endfor %}
-                    </div>
+                    {% if is_admin %}
+<div class="form-group">
+    <label class="form-label" for="username">
+        نام کاربری :
+    </label>
+    <div class="input-wrap">
+        <input type="text" id="username" name="username" value="{{ form.username.value|default:'' }}"
+            autocomplete="off" class="form-input" placeholder="نام کاربری خود را وارد کنید"  required
+        >
+    </div>
+    {% for error in form.username.errors %}
+        <p class="error">
+            {{ error }}
+        </p>
+    {% endfor %}
+</div>
+{% else %}
+<div class="form-group">
+    <label class="form-label" for="studentId">
+        شماره دانشجویی :
+    </label>
+    <div class="input-wrap">
+        <input type="text" id="studentId" name="student_id" value="{{ form.student_id.value|default:'' }}" inputmode="numeric" pattern="[0-9]*"
+            autocomplete="off" class="form-input" placeholder="شماره دانشجویی خود را وارد کنید"  required
+        >
+    </div>
+    {% for error in form.student_id.errors %}
+        <p class="error">
+            {{ error }}
+        </p>
+    {% endfor %}
+</div>
+{% endif %}
+                        
 
                     <div class="form-group">
                         <label class="form-label" for="mobileNumber">

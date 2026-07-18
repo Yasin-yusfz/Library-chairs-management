@@ -6,6 +6,8 @@ urlpatterns =[
     
     # Login
     path('login/', views.user_login, name='login'),
+    #logout
+    path('logout/', views.user_logout, name='logout'),
     
     # صفحه انتخاب نقش ثبت نام
     path( 'signup/',views.choose_role, name='signup' ),
@@ -18,6 +20,7 @@ urlpatterns =[
     
     # فراموشی رمز عبور
     path('forgot-password/', views.forgot_password, name='forgot_password'),
+    path('staff/forgot-password/', views.admin_forgot_password, name='admin_forgot_password'),
     path('reset-password/', views.reset_password, name='reset_password'),
     path('password-reset-success/', views.password_reset_success, name='password_reset_success',)
 ]

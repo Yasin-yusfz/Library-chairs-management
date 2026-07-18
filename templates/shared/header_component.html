@@ -49,7 +49,14 @@
                     </label>
                 </div>
                 <div class="Login-btn">
-                    <a href="../login-page/login.html" class="Login-btn__text">ورود | ثبت نام</a>
+                    {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'logout'%}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="Login-btn__text logout-btn">خروج</button>
+                         </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="Login-btn__text">ورود | ثبت نام</a>
+                    {% endif %}
                 </div>
             </div>
         </nav>
@@ -58,6 +65,13 @@
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-faqBtn">سوالات متداول</a>
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-contactBtn">تماس با ما</a>
             <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-aboutBtn">درباره ما</a>
-            <a href="../login-page/login.html" class=" hamburger-menu__login">ورود به حساب کاربری</a>
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}" class="hamburger-menu__logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="hamburger-menu__login">خروج از حساب کاربری</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="hamburger-menu__login">ورود به حساب کاربری</a>
+            {% endif %}
         </div>
     </header>

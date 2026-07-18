@@ -74,19 +74,19 @@
         </div>
         <div class="right__body-section">
                 <div class="right__body-section_container">
+                        {% if messages %}
+                        <div class="form-success-box">
+                            {% for message in messages %}
+                                <p class="form-success">{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
 
                     <form method="POST" class="input-wrapper">
-                          {% for field in form %}
-                              {% for error in field.errors %}
-                                  <p class="error">{{ error }}</p>
-                              {% endfor %}
-                          {% endfor %}
-
+                          {% csrf_token %}
                           {% for error in form.non_field_errors %}
                               <p class="error">{{ error }}</p>
                           {% endfor %}
-
-                          {% csrf_token %}
 
                         <div class="right__body-section_input">
                             <label for="student-name" class="label">:نام و نام خانوادگی</label>
@@ -102,6 +102,9 @@
                                     class="input"
                                     value="{{ form.fullname.value|default:'' }}">
                             </div>
+                            {% for error in form.fullname.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
                         </div>
 
                         <div class="right__body-section_input">
@@ -118,6 +121,9 @@
                                     class="input"
                                     value="{{ form.personnel_id.value|default:'' }}">
                             </div>
+                            {% for error in form.personnel_id.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
                         </div>
        
                         <div class="right__body-section_input">
@@ -133,11 +139,14 @@
                                     class="input"
                                     value="{{ form.email.value|default:'' }}">
                             </div>
+                            {% for error in form.email.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
                         </div>
        
                         <div class="right__body-section_input">
                             <label for="password" class="label">:رمز عبور </label>
-                            <div class="input-container input-container--pass" id="input_confrimPassword">
+                            <div class="input-container input-container--pass" id="input_password">
 
                                 <div class="left__element_password">
                                  <img src="{% static 'signUp-page-admin__pictures/password.svg' %}" alt="" class="inputs-images">
@@ -157,6 +166,9 @@
                                      </svg>                                                                      
                                 </div>
                             </div>
+                            {% for error in form.password.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
                         </div>
        
                         <div class="right__body-section_input">
@@ -179,8 +191,11 @@
                                      </svg>
                                 </div>
                             </div>
+                            {% for error in form.confirm_password.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
                         </div>
-                     </form>
+                     
                  
                      <div class="accept_rules">
                          <input type="checkbox" name="accept_rules" id="accept_rules_checkbox">
@@ -209,6 +224,7 @@
                         </div>
                     
                     </div>
+                    </form>  
 
                 
                 </div>

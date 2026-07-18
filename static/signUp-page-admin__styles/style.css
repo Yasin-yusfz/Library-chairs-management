@@ -309,6 +309,7 @@ a{
 
 .right__body-section_input{
     width: 100%;
+    margin-bottom: 20px;
 }
 
 .label{
@@ -333,14 +334,14 @@ input::placeholder{
     display: flex;
     align-items: center;
     margin-top: 8px;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     justify-content: right;
     flex-direction: row-reverse;
     background-color: var(--inputs-bg-color);
 }
 
 
-#input_password{
+#inpu-container--pass{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -351,7 +352,7 @@ input::placeholder{
     align-items: center;
     justify-content: right;
     flex-direction: row-reverse;
-    width: 80%;
+    flex: 1;
 }
 
 .inputs-images{
@@ -389,6 +390,7 @@ input::placeholder{
 
 
 .accept_rules{
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: right;
@@ -412,6 +414,7 @@ input::placeholder{
     margin-right: 5px;
 }
 .submit{
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
