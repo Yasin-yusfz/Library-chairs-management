@@ -1,0 +1,24 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# SQLite
+*.sqlite3
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Static & Media
+media/
+staticfiles/
+
+# Logs
+*.log

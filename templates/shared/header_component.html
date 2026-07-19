@@ -1,0 +1,77 @@
+<header class="header">
+        <nav class="header-nav">
+            <button class="menu-toggle">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <a href="{% url 'index' %}" class="nav-logo">
+                <div class="nav-logo__img">
+                    <img src="/static/main-page__pictures/file_00000000ac5071f4b8dd601711ee3e0a%201.png" alt="">
+                </div>
+                <div class="nav-logo__text">
+                    <h3 class="nav-logo__text-title">LibSeat</h3>
+                    <p class="nav-logo__text-content">سامانه رزرو صندلی کتابخانه</p>
+                </div>
+            </a>
+            <div class="nav-items">
+                <a href="{% url 'reservation_page' %}" class="nav-item">مشاهده و رزرو صندلی ها</a>
+                <a href="{% url 'index' %}" class="nav-item" id="faq-btn">سوالات متداول</a>
+                <a href="{% url 'index' %}" class="nav-item" id="contact-btn">تماس با ما</a>
+                <a href="{% url 'index' %}" class="nav-item" id="about-btn">درباره ما</a>
+            </div>
+            <div class="nav-left__wrapper">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox">
+                        <div class="slider">
+                            <span class="ball">
+                                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="5"></circle>
+                                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                                </svg>
+                                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </label>
+                </div>
+                <div class="Login-btn">
+                    {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'logout'%}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="Login-btn__text logout-btn">خروج</button>
+                         </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="Login-btn__text">ورود | ثبت نام</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        <div class="hamburger-menu">
+            <a href="{% url 'reservation_page' %}" class="hamburger-menu-item">مشاهده و رزرو صندلی ها</a>
+            <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-faqBtn">سوالات متداول</a>
+            <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-contactBtn">تماس با ما</a>
+            <a href="{% url 'index' %}" class="hamburger-menu-item" id="mobile-aboutBtn">درباره ما</a>
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}" class="hamburger-menu__logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="hamburger-menu__login">خروج از حساب کاربری</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="hamburger-menu__login">ورود به حساب کاربری</a>
+            {% endif %}
+        </div>
+    </header>
