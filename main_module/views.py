@@ -62,7 +62,6 @@ def update_reservation_statuses():
     if to_finished:
         Reservation.objects.filter(id__in=to_finished).update(status='F')
 
-
 @login_required
 def reservation_page(request):
 
