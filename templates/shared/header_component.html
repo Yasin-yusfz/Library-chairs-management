@@ -70,7 +70,7 @@
             {% if user.is_authenticated %}
                 <form method="POST" action="{% url 'logout' %}" class="hamburger-menu__logout-form">
                     {% csrf_token %}
-                    <a href="{% url 'myreservations' %}" class="Login-btn__text logout-btn">رزرو های من</a>
+                    <a style="margin-right: 10px ; margin-bottom: 20px" href="{% url 'myreservations' %}" class="Login-btn__text logout-btn">رزرو های من</a>
                     <br>
                     <button type="submit" class="hamburger-menu__login">خروج از حساب کاربری</button>
                 </form>
