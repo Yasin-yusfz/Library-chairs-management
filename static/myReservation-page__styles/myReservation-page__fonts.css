@@ -1,0 +1,16 @@
+@font-face {
+    font-family: "VazirMatn-medium";
+    src: url(../myReservation-page__fonts/Vazir-Medium.ttf);
+}
+@font-face {
+    font-family: "VazirMatn";
+    src: url(../myReservation-page__fonts/Vazir.ttf);
+}
+@font-face {
+    font-family: "VazirMatn-bold";
+    src: url(../myReservation-page__fonts/Vazir-Bold.ttf);
+}
+@font-face {
+    font-family: "VazirMatn-light";
+    src: url(../myReservation-page__fonts/Vazir-Light.ttf);
+}

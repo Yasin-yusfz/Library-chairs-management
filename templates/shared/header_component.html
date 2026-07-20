@@ -54,7 +54,7 @@
                             {% csrf_token %}
                             <button type="submit" class="Login-btn__text logout-btn">خروج</button>
                             <hr>
-                        <a href="" class="Login-btn__text logout-btn">رزرو های من</a>
+                        <a href="{% url 'myreservations' %}" class="Login-btn__text logout-btn">رزرو های من</a>
 
                          </form>
                     {% else %}

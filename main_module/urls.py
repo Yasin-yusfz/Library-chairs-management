@@ -3,6 +3,8 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+
+    path('myreservations/', views.myreservations, name='myreservations'),
     path('reservation-page/', views.reservation_page, name='reservation_page'),
 
     # Login

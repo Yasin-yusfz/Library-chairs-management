@@ -26,6 +26,9 @@ def site_footer_component(request):
 
     return render(request, 'shared/footer_component.html', {})
 
+def myreservations(request):
+    return render(request , 'main_module/myReservation-page.html' , {})
+
 
 def update_reservation_statuses():
 
