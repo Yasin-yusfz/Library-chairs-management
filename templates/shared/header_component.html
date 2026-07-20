@@ -52,10 +52,9 @@
                     {% if user.is_authenticated %}
                         <form method="POST" action="{% url 'logout'%}" class="logout-form">
                             {% csrf_token %}
-                            <button type="submit" class="Login-btn__text logout-btn">خروج</button>
+                            <a href="{% url 'myreservations' %}" class="Login-btn__text logout-btn">رزرو های من</a>
                             <hr>
-                        <a href="{% url 'myreservations' %}" class="Login-btn__text logout-btn">رزرو های من</a>
-
+                            <button type="submit" class="Login-btn__text logout-btn">خروج</button>
                          </form>
                     {% else %}
                         <a href="{% url 'login' %}" class="Login-btn__text">ورود | ثبت نام</a>
